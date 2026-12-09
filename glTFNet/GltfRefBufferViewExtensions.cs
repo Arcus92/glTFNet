@@ -40,12 +40,12 @@ public static class GltfRefBufferViewExtensions
     /// </summary>
     /// <param name="instance">The glTF buffer view reference.</param>
     /// <returns>Returns the buffer view.</returns>
-    public static async Task<GltfBufferView?> Open(this GltfRef<BufferView> instance)
+    public static async Task<GltfBufferView?> OpenAsync(this GltfRef<BufferView> instance)
     {
         var buffer = instance.Buffer();
         if (!buffer.HasValue) return null;
 
-        var loadedBuffer = await buffer.Value.Open();
-        return await loadedBuffer.OpenBufferView(instance.Data);
+        var loadedBuffer = await buffer.Value.OpenAsync();
+        return await loadedBuffer.OpenBufferViewAsync(instance.Data);
     }
 }

@@ -39,19 +39,19 @@ public static class GltfRefImageExtensions
     /// </summary>
     /// <param name="instance">The glTF image reference.</param>
     /// <returns>Returns the image stream.</returns>
-    public static async Task<Stream> Open(this GltfRef<Image> instance)
+    public static async Task<Stream> OpenAsync(this GltfRef<Image> instance)
     {
         // Load from buffer
         if (instance.BufferView().TryGetValue(out var bufferView))
         {
-            var loadedBufferView = await bufferView.Open();
+            var loadedBufferView = await bufferView.OpenAsync();
             if (loadedBufferView is null)
                 throw new Exception($"Could not resolve image from buffer view: #{bufferView.Index}");
             return loadedBufferView.AsStream();
         }
 
         // Load from file
-        var stream = await instance.Context.As<IGltfLoaderContext>().OpenUriAsStream(instance.Data.Uri);
+        var stream = await instance.Context.As<IGltfLoaderContext>().OpenUriAsStreamAsync(instance.Data.Uri);
         if (stream is null) throw new Exception($"Could not resolve image from uri: {instance.Data.Uri ?? "(null)"}");
 
         return stream;

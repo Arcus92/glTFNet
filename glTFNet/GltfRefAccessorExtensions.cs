@@ -49,7 +49,7 @@ public static class GltfRefAccessorExtensions
         if (!bufferView.HasValue) return null;
 
         // Loads the buffer view
-        var loadedBufferView = await bufferView.Value.Open();
+        var loadedBufferView = await bufferView.Value.OpenAsync();
         return loadedBufferView?.Read(instance.Data);
     }
 
@@ -68,7 +68,7 @@ public static class GltfRefAccessorExtensions
         if (!bufferView.HasValue) return null;
 
         // Loads the buffer view
-        var loadedBufferView = await bufferView.Value.Open();
+        var loadedBufferView = await bufferView.Value.OpenAsync();
         return loadedBufferView?.Read<T>(instance.Data);
     }
 }

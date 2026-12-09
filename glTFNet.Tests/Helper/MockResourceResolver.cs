@@ -6,7 +6,7 @@ public class MockResourceResolver : IResourceResolver
 {
     private readonly Dictionary<string, byte[]> _buffers = new();
 
-    public Task<Stream?> Resolve(string? uri)
+    public Task<Stream?> ResolveAsync(string? uri)
     {
         uri ??= "";
 

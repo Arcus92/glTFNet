@@ -60,14 +60,14 @@ public class GltfFile : GltfSerializer, IGltfContext, IGltfLoaderContext, IDispo
     }
 
     /// <inheritdoc />
-    public async Task<Stream?> OpenUriAsStream(string? uri)
+    public async Task<Stream?> OpenUriAsStreamAsync(string? uri)
     {
         if (ResourceResolver is null) return null;
-        return await ResourceResolver.Resolve(uri);
+        return await ResourceResolver.ResolveAsync(uri);
     }
 
     /// <inheritdoc />
-    public async Task<GltfBuffer?> OpenUriAsBuffer(string? uri)
+    public async Task<GltfBuffer?> OpenUriAsBufferAsync(string? uri)
     {
         uri ??= "";
 
@@ -75,7 +75,7 @@ public class GltfFile : GltfSerializer, IGltfContext, IGltfLoaderContext, IDispo
         if (_buffers.TryGetValue(uri, out var buffer)) return buffer;
 
         // Resolves a new binary buffer
-        var stream = await OpenUriAsStream(uri);
+        var stream = await OpenUriAsStreamAsync(uri);
         if (stream is null) return null;
 
         buffer = new GltfBuffer(stream);
@@ -88,20 +88,20 @@ public class GltfFile : GltfSerializer, IGltfContext, IGltfLoaderContext, IDispo
     ///     This also sets the <see cref="ResourceResolver" /> to load files from the parent directory.
     /// </summary>
     /// <param name="path">The file path to open.</param>
-    public async Task<GltfRef<Gltf>> Open(string path)
+    public async Task<GltfRef<Gltf>> OpenAsync(string path)
     {
         var directory = Path.GetDirectoryName(path);
         if (ResourceResolver is null && directory is not null) ResourceResolver = new FileResolver(directory);
 
         await using var stream = File.OpenRead(path);
-        return await Open(stream);
+        return await OpenAsync(stream);
     }
 
     /// <summary>
     ///     Opens a glTF file from the given stream.
     /// </summary>
     /// <param name="stream">The stream to read.</param>
-    public async Task<GltfRef<Gltf>> Open(Stream stream)
+    public async Task<GltfRef<Gltf>> OpenAsync(Stream stream)
     {
         if (Data is not null) throw new InvalidOperationException("There is already an open glTF file opened.");
 

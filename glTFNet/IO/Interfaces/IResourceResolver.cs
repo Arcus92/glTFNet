@@ -13,5 +13,5 @@ public interface IResourceResolver
     /// </summary>
     /// <param name="uri">The resource uri to open.</param>
     /// <returns>Returns the readable stream of the resource. Returns null, it the stream could not be resolved.</returns>
-    Task<Stream?> Resolve(string? uri);
+    Task<Stream?> ResolveAsync(string? uri);
 }

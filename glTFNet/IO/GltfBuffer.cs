@@ -56,7 +56,7 @@ public class GltfBuffer : IDisposable, IAsyncDisposable
     /// </summary>
     /// <param name="bufferView">The buffer view to load.</param>
     /// <returns>Returns the loaded buffer view.</returns>
-    public async Task<GltfBufferView> OpenBufferView(BufferView bufferView)
+    public async Task<GltfBufferView> OpenBufferViewAsync(BufferView bufferView)
     {
         // Get cached
         if (_bufferViews.TryGetValue(bufferView, out var loadedBufferView)) return loadedBufferView;

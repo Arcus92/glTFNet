@@ -16,7 +16,7 @@ public class FileResolver(string root) : IResourceResolver
     public string Root { get; } = root;
 
     /// <inheritdoc />
-    public Task<Stream?> Resolve(string? uri)
+    public Task<Stream?> ResolveAsync(string? uri)
     {
         if (uri is null) return Task.FromResult<Stream?>(null);
 

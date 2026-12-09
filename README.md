@@ -17,7 +17,7 @@ var inputFile = "Examples/glTF-Binary/Avocado.glb";
 
 // Loading the glTF data
 await using var file = new GltfFile();
-var gltf = await file.Open(inputFile);
+var gltf = await file.OpenAsync(inputFile);
 
 if (!gltf.HasScene(out var scene)) return;
 

@@ -80,7 +80,7 @@ public class GltfRefBufferViewTests
         var gltf = Model.MockRef(ResourceResolver);
 
         var item = gltf.BufferViews()[0];
-        var bufferView = await item.Open();
+        var bufferView = await item.OpenAsync();
         Assert.IsNotNull(bufferView);
     }
 
@@ -90,7 +90,7 @@ public class GltfRefBufferViewTests
         var gltf = Empty.MockRef(ResourceResolver);
 
         var item = gltf.BufferViews()[0];
-        var bufferView = await item.Open();
+        var bufferView = await item.OpenAsync();
         Assert.IsNull(bufferView);
     }
 }

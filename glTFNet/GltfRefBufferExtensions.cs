@@ -16,9 +16,9 @@ public static class GltfRefBufferExtensions
     /// </summary>
     /// <param name="instance">The glTF buffer reference.</param>
     /// <returns>Returns the buffer.</returns>
-    public static async Task<GltfBuffer> Open(this GltfRef<Buffer> instance)
+    public static async Task<GltfBuffer> OpenAsync(this GltfRef<Buffer> instance)
     {
-        var buffer = await instance.Context.As<IGltfLoaderContext>().OpenUriAsBuffer(instance.Data.Uri);
+        var buffer = await instance.Context.As<IGltfLoaderContext>().OpenUriAsBufferAsync(instance.Data.Uri);
         if (buffer is null) throw new Exception($"Could not resolve buffer: {instance.Data.Uri ?? "(null)"}");
 
         return buffer;

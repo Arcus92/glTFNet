@@ -24,16 +24,16 @@ public class MockContext(Gltf data) : IGltfContext, IGltfLoaderContext
         throw new InvalidOperationException($"The context type {typeof(T)} could not be resolved.");
     }
 
-    public async Task<Stream?> OpenUriAsStream(string? uri)
+    public async Task<Stream?> OpenUriAsStreamAsync(string? uri)
     {
         if (ResourceResolver is null) return null;
 
-        return await ResourceResolver.Resolve(uri);
+        return await ResourceResolver.ResolveAsync(uri);
     }
 
-    public async Task<GltfBuffer?> OpenUriAsBuffer(string? uri)
+    public async Task<GltfBuffer?> OpenUriAsBufferAsync(string? uri)
     {
-        var stream = await OpenUriAsStream(uri);
+        var stream = await OpenUriAsStreamAsync(uri);
         if (stream is null) return null;
 
         return new GltfBuffer(stream);
