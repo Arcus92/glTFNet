@@ -135,6 +135,11 @@ public class SchemaAnalyser
             var valueType = GetSchemaType(context.SubSchema(schema.AdditionalProperties));
             parentClass = SchemaType.Dictionary.MakeGenericType(SchemaType.String, valueType);
         }
+        // Inherit from ref
+        else if (schema.Ref is not null)
+        {
+            parentClass = GetSchemaTypeFromRef(context, schema.Ref);
+        }
         
         // Adding properties
         if (schema.Properties is not null)
@@ -199,24 +204,13 @@ public class SchemaAnalyser
             return SchemaType.Object;
         }
         
-        // Resolve type reference
-        if (schema.Ref is not null)
+        // Resolve type reference, but only if the id isn't set and this is not its own class.
+        if (schema.Ref is not null && schema.Id is null)
         {
-            // References a definition inside the current schema.
-            if (schema.Ref.StartsWith("#/definitions/") && context.Root?.Definitions is not null)
+            var refSchema = GetSchemaTypeFromRef(context, schema.Ref);
+            if (refSchema is not null)
             {
-                var definitionName = schema.Ref[14..];
-                if (context.Root.Definitions.TryGetValue(definitionName, out var schemaDef))
-                {
-                    return GetSchemaType(context.SubSchema(schemaDef));
-                }
-            }
-
-            // References an external schema
-            var refClassName = GetCSharpClassName(schema.Ref);
-            if (TryGetExternalSchema(refClassName, context.Namespace, out var refSchema))
-            {
-                return GetSchemaType(refSchema);
+                return refSchema;
             }
 
             throw new ArgumentException($"Schema could not be found in SchemaLoader: {schema.Ref}", nameof(schema));
@@ -263,7 +257,14 @@ public class SchemaAnalyser
                 return new SchemaTypeReference(context.ClassName, context.Namespace);
             }
         }
-
+        
+        // Handle enum type
+        if (TryGetEnumType(context, out var enumType))
+        {
+            _types.Add(enumType);
+            return enumType;
+        }
+        
         // Boolean
         if (schema.Type == "boolean")
         {
@@ -306,15 +307,37 @@ public class SchemaAnalyser
             return SchemaType.Dictionary.MakeGenericType(SchemaType.String, valueType);
         }
         
-        // Handle enum type
-        if (TryGetEnumType(context, out var enumType))
-        {
-            _types.Add(enumType);
-            return enumType;
-        }
-        
         // Unknown
         return SchemaType.Object;
+    }
+
+
+    /// <summary>
+    /// Returns the schema type from the given ref name in the current context.
+    /// </summary>
+    /// <param name="context">The schema context to convert to a C# type.</param>
+    /// <param name="schemaRef">The schema reference name.</param>
+    /// <returns>Returns the C# type information.</returns>
+    private ISchemaType? GetSchemaTypeFromRef(JsonSchemaContext context, string schemaRef)
+    {
+        // References a definition inside the current schema.
+        if (schemaRef.StartsWith("#/definitions/") && context.Root?.Definitions is not null)
+        {
+            var definitionName = schemaRef[14..];
+            if (context.Root.Definitions.TryGetValue(definitionName, out var schemaDef))
+            {
+                return GetSchemaType(context.SubSchema(schemaDef));
+            }
+        }
+
+        // References an external schema
+        var refClassName = GetCSharpClassName(schemaRef);
+        if (TryGetExternalSchema(refClassName, context.Namespace, out var refSchema))
+        {
+            return GetSchemaType(refSchema);
+        }
+
+        return null;
     }
     
     /// <summary>
@@ -365,7 +388,7 @@ public class SchemaAnalyser
                 type = any.Const.GetValueKind() switch
                 {
                     JsonValueKind.String => "string",
-                    JsonValueKind.Number => "number",
+                    JsonValueKind.Number => "integer",
                     _ => type
                 };
             }
@@ -376,7 +399,7 @@ public class SchemaAnalyser
                 jsonValue.TryGetValue<int?>(out var integerValue);
                 jsonValue.TryGetValue<string>(out var stringValue);
 
-                var valueName = stringValue ?? any.Description;
+                var valueName = stringValue ?? any.Title ?? any.Description;
                 if (!string.IsNullOrEmpty(valueName))
                 {
                     var name = GetCSharpEnumName(valueName);
@@ -409,9 +432,6 @@ public class SchemaAnalyser
                 break;
             case "integer":
                 enumValueType = SchemaType.Integer;
-                break;
-            case "number":
-                enumValueType = SchemaType.Single;
                 break;
             case "string":
                 enumValueType = SchemaType.String;

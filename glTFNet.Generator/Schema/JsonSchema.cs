@@ -24,10 +24,10 @@ public class JsonSchema
     public JsonSchema? Not { get; set; }
     public JsonNode? Const { get; set; }
     public JsonNode? Default { get; set; }
-    public int? MaxItems { get; set; }
-    public int? MinItems { get; set; }
-    public int? MaxProperties { get; set; }
-    public int? MinProperties { get; set; }
+    public long? MaxItems { get; set; }
+    public long? MinItems { get; set; }
+    public long? MaxProperties { get; set; }
+    public long? MinProperties { get; set; }
     public JsonNode? Minimum { get; set; }
     public JsonNode? Maximum { get; set; }
     public Dictionary<string, JsonSchema>? Properties { get; set; }

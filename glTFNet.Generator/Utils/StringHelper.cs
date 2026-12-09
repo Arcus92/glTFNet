@@ -7,7 +7,7 @@ namespace glTFNet.Generator.Utils;
 /// </summary>
 public static class StringHelper
 {
-    private static readonly char[] Separators = [' ', '.', '_', '-', '/'];
+    private static readonly char[] Separators = [' ', '.', ',', '_', '-', '/', '(', ')'];
     
     /// <summary>
     /// Converts the given text into PascalCase.
@@ -22,14 +22,15 @@ public static class StringHelper
         for (var i = 0; i < builder.Length; i++)
         {
             var c = builder[i];
-            if (Separators.Contains(c))
+            if (!Separators.Contains(c)) continue;
+            
+            builder.Remove(i, 1);
+            if (i < builder.Length)
             {
-                builder.Remove(i, 1);
-                if (i < builder.Length)
-                {
-                    builder[i] = char.ToUpperInvariant(builder[i]);
-                }
+                builder[i] = char.ToUpperInvariant(builder[i]);
             }
+
+            i--;
         }
         
         return builder.ToString();
