@@ -10,28 +10,28 @@ namespace glTFNet.Specifications.Models;
 public class MeshPrimitive : GltfProperty
 {
     /// <summary>
-    /// A plain JSON object, where each key corresponds to a mesh attribute semantic and each value is the index of the accessor containing attribute's data.
+    /// A JSON object that maps attribute semantic names to the indices of accessors providing the corresponding data.
     /// </summary>
     public required Dictionary<string, int> Attributes { get; set; }
 
     /// <summary>
-    /// The index of the accessor that contains the vertex indices.  When this is undefined, the primitive defines non-indexed geometry.  When defined, the accessor **MUST** have `SCALAR` type and an unsigned integer component type.
+    /// The index of the accessor that provides the vertex indices. When undefined, the mesh primitive uses non-indexed geometry.
     /// </summary>
     public int? Indices { get; set; }
 
     /// <summary>
-    /// The index of the material to apply to this primitive when rendering.
+    /// The index of the material to apply to the mesh primitive.
     /// </summary>
     public int? Material { get; set; }
 
     /// <summary>
-    /// The topology type of primitives to render.
+    /// The topology type of the mesh primitive.
     /// </summary>
     public MeshPrimitiveMode? Mode { get; set; }
 
     /// <inheritdoc cref="Mode"/>
     [System.Text.Json.Serialization.JsonIgnore]
-    public MeshPrimitiveMode ModeOrDefault => Mode ?? MeshPrimitiveMode.Triangles;
+    public MeshPrimitiveMode ModeOrDefault => Mode ?? MeshPrimitiveMode.TriangleList;
 
     /// <summary>
     /// An array of morph targets.

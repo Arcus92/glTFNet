@@ -4,13 +4,13 @@
 namespace glTFNet.Specifications.Models;
 
 /// <summary>
-/// The root nodes of a scene.
+/// Visual objects, such as nodes, to render.
 /// </summary>
 [Serializable]
 public class Scene : GltfChildOfRootProperty
 {
     /// <summary>
-    /// The indices of each root node.
+    /// The root node indices.
     /// </summary>
     public List<int>? Nodes { get; set; }
 }

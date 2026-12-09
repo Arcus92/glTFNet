@@ -79,18 +79,18 @@ public class GltfBufferView(byte[] data, BufferView bufferView)
         {
             AccessorType.Scalar => accessor.ComponentType switch
             {
-                AccessorComponentType.Byte => Read<sbyte>(accessor),
-                AccessorComponentType.UnsignedByte => Read<byte>(accessor),
-                AccessorComponentType.Short => Read<short>(accessor),
-                AccessorComponentType.UnsignedShort => Read<ushort>(accessor),
-                AccessorComponentType.UnsignedInt => Read<uint>(accessor),
-                AccessorComponentType.Float => Read<float>(accessor),
+                AccessorComponentType.Sint8OrSnorm8 => Read<sbyte>(accessor),
+                AccessorComponentType.Uint8OrUnorm8 => Read<byte>(accessor),
+                AccessorComponentType.Sint16OrSnorm16 => Read<short>(accessor),
+                AccessorComponentType.Uint16OrUnorm16 => Read<ushort>(accessor),
+                AccessorComponentType.Uint32 => Read<uint>(accessor),
+                AccessorComponentType.Float32 => Read<float>(accessor),
                 _ => throw new NotSupportedException($"Unsupported accessor type: {accessor.ComponentType}")
             },
-            AccessorType.Vec2 when accessor.ComponentType == AccessorComponentType.Float => Read<Vector2>(accessor),
-            AccessorType.Vec3 when accessor.ComponentType == AccessorComponentType.Float => Read<Vector3>(accessor), 
-            AccessorType.Vec4 when accessor.ComponentType == AccessorComponentType.Float => Read<Vector4>(accessor), 
-            AccessorType.Mat4 when accessor.ComponentType == AccessorComponentType.Float => Read<Matrix4x4>(accessor),
+            AccessorType.Vec2 when accessor.ComponentType == AccessorComponentType.Float32 => Read<Vector2>(accessor),
+            AccessorType.Vec3 when accessor.ComponentType == AccessorComponentType.Float32 => Read<Vector3>(accessor), 
+            AccessorType.Vec4 when accessor.ComponentType == AccessorComponentType.Float32 => Read<Vector4>(accessor), 
+            AccessorType.Mat4 when accessor.ComponentType == AccessorComponentType.Float32 => Read<Matrix4x4>(accessor),
             _ => throw new NotSupportedException($"Unsupported accessor type and component type combination: {accessor.ComponentType}-{accessor.ComponentType}")
         };
     }
@@ -117,12 +117,12 @@ public class GltfBufferView(byte[] data, BufferView bufferView)
     {
         return componentType switch
         {
-            AccessorComponentType.Byte => sizeof(sbyte),
-            AccessorComponentType.UnsignedByte => sizeof(byte),
-            AccessorComponentType.Short => sizeof(short),
-            AccessorComponentType.UnsignedShort => sizeof(ushort),
-            AccessorComponentType.UnsignedInt => sizeof(uint),
-            AccessorComponentType.Float => sizeof(float),
+            AccessorComponentType.Sint8OrSnorm8 => sizeof(sbyte),
+            AccessorComponentType.Uint8OrUnorm8 => sizeof(byte),
+            AccessorComponentType.Sint16OrSnorm16 => sizeof(short),
+            AccessorComponentType.Uint16OrUnorm16 => sizeof(ushort),
+            AccessorComponentType.Uint32 => sizeof(uint),
+            AccessorComponentType.Float32 => sizeof(float),
             _ => throw new ArgumentOutOfRangeException(nameof(componentType), componentType, null)
         };
     }

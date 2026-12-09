@@ -7,18 +7,18 @@ namespace glTFNet.Specifications.Models;
 public enum AnimationSamplerInterpolation
 {
     /// <summary>
-    /// The animated values are linearly interpolated between keyframes. When targeting a rotation, spherical linear interpolation (slerp) **SHOULD** be used to interpolate quaternions. The number of output elements **MUST** equal the number of input elements.
+    /// Values between the keyframes are interpolated using Hermite cubic splines.
+    /// </summary>
+    [System.Runtime.Serialization.EnumMember(Value = "CUBICSPLINE")]
+    Cubicspline,
+    /// <summary>
+    /// Values between the keyframes are interpolated linearly. Rotation values use spherical linear interpolation.
     /// </summary>
     [System.Runtime.Serialization.EnumMember(Value = "LINEAR")]
     Linear,
     /// <summary>
-    /// The animated values remain constant to the output of the first keyframe, until the next keyframe. The number of output elements **MUST** equal the number of input elements.
+    /// Values between the keyframes are equal to the output of the last played keyframe.
     /// </summary>
     [System.Runtime.Serialization.EnumMember(Value = "STEP")]
-    Step,
-    /// <summary>
-    /// The animation's interpolation is computed using a cubic spline with specified tangents. The number of output elements **MUST** equal three times the number of input elements. For each input element, the output stores three elements, an in-tangent, a spline vertex, and an out-tangent. There **MUST** be at least two keyframes when using this interpolation.
-    /// </summary>
-    [System.Runtime.Serialization.EnumMember(Value = "CUBICSPLINE")]
-    Cubicspline
+    Step
 }

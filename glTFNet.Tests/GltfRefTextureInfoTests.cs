@@ -17,7 +17,7 @@ public class GltfRefTextureInfoTests
                 Name = "material #0",
                 PbrMetallicRoughness = new MaterialPbrMetallicRoughness
                 {
-                    BaseColorTexture = new TextureInfo { Index = 0 },
+                    BaseColorTexture = new MaterialTextureInfo { Index = 0 },
                 }
             }
         ],
@@ -38,7 +38,7 @@ public class GltfRefTextureInfoTests
                 Name = "material #0",
                 PbrMetallicRoughness = new MaterialPbrMetallicRoughness
                 {
-                    BaseColorTexture = new TextureInfo { Index = 0 },
+                    BaseColorTexture = new MaterialTextureInfo { Index = 0 },
                 }
             }
         ]

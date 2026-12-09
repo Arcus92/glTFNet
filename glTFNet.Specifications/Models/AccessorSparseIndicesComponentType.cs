@@ -6,15 +6,15 @@ namespace glTFNet.Specifications.Models;
 public enum AccessorSparseIndicesComponentType
 {
     /// <summary>
-    /// UNSIGNED_BYTE
+    /// 8-bit unsigned integer (uint8).
     /// </summary>
-    UnsignedByte = 5121,
+    Uint8 = 5121,
     /// <summary>
-    /// UNSIGNED_SHORT
+    /// 16-bit unsigned integer (uint16).
     /// </summary>
-    UnsignedShort = 5123,
+    Uint16 = 5123,
     /// <summary>
-    /// UNSIGNED_INT
+    /// 32-bit unsigned integer (uint32).
     /// </summary>
-    UnsignedInt = 5125
+    Uint32 = 5125
 }

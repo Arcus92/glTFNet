@@ -6,8 +6,8 @@ namespace glTFNet.Specifications.Models;
 [System.Text.Json.Serialization.JsonConverter(typeof(glTFNet.Specifications.Converters.JsonStringEnumMemberConverter<CameraType>))]
 public enum CameraType
 {
-    [System.Runtime.Serialization.EnumMember(Value = "perspective")]
-    Perspective,
     [System.Runtime.Serialization.EnumMember(Value = "orthographic")]
-    Orthographic
+    Orthographic,
+    [System.Runtime.Serialization.EnumMember(Value = "perspective")]
+    Perspective
 }

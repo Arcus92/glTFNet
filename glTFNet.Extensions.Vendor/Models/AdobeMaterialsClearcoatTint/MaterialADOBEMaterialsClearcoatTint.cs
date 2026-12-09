@@ -21,5 +21,5 @@ public class MaterialADOBEMaterialsClearcoatTint : glTFNet.Specifications.Models
     /// <summary>
     /// The clearcoat layer tint texture.  The values are stored in sRGB.  Assume white colour if no texture is supplied.
     /// </summary>
-    public glTFNet.Specifications.Models.TextureInfo? ClearcoatTintTexture { get; set; }
+    public glTFNet.Specifications.Models.MaterialTextureInfo? ClearcoatTintTexture { get; set; }
 }

@@ -21,7 +21,7 @@ public class MaterialKHRMaterialsDiffuseTransmission : glTFNet.Specifications.Mo
     /// <summary>
     /// A texture that defines the strength of the diffuse transmission effect, stored in the alpha (A) channel. Will be multiplied by the `diffuseTransmissionFactor` value.
     /// </summary>
-    public glTFNet.Specifications.Models.TextureInfo? DiffuseTransmissionTexture { get; set; }
+    public glTFNet.Specifications.Models.MaterialTextureInfo? DiffuseTransmissionTexture { get; set; }
 
     /// <summary>
     /// The color of the transmitted light.
@@ -35,5 +35,5 @@ public class MaterialKHRMaterialsDiffuseTransmission : glTFNet.Specifications.Mo
     /// <summary>
     /// A texture that defines the color of the transmitted light, stored in the RGB channels and encoded in sRGB. This texture will be multiplied by the `diffuseTransmissionColorFactor` value.
     /// </summary>
-    public glTFNet.Specifications.Models.TextureInfo? DiffuseTransmissionColorTexture { get; set; }
+    public glTFNet.Specifications.Models.MaterialTextureInfo? DiffuseTransmissionColorTexture { get; set; }
 }

@@ -3,9 +3,12 @@
 #pragma warning disable CS1591
 namespace glTFNet.Specifications.Models;
 
+/// <summary>
+/// Common type for all glTF JSON objects that are not used as plain JSON objects.
+/// </summary>
 [Serializable]
 public class GltfProperty
 {
-    public Extension? Extensions { get; set; }
+    public Extensions? Extensions { get; set; }
     public object? Extras { get; set; }
 }

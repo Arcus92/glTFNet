@@ -6,11 +6,11 @@ namespace glTFNet.Specifications.Models;
 public enum SamplerMagFilter
 {
     /// <summary>
-    /// NEAREST
+    /// Nearest-neighbor filtering, also known as point filtering.
     /// </summary>
     Nearest = 9728,
     /// <summary>
-    /// LINEAR
+    /// Linear filtering.
     /// </summary>
     Linear = 9729
 }

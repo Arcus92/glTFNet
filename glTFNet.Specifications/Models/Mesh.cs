@@ -4,18 +4,18 @@
 namespace glTFNet.Specifications.Models;
 
 /// <summary>
-/// A set of primitives to be rendered.  Its global transform is defined by a node that references it.
+/// Mesh primitives to instantiate.
 /// </summary>
 [Serializable]
 public class Mesh : GltfChildOfRootProperty
 {
     /// <summary>
-    /// An array of primitives, each defining geometry to be rendered.
+    /// An array of mesh primitives.
     /// </summary>
     public required List<MeshPrimitive> Primitives { get; set; }
 
     /// <summary>
-    /// Array of weights to be applied to the morph targets. The number of array elements **MUST** match the number of morph targets.
+    /// Default morph target weights. The number of array elements matches the number of morph targets of the mesh.
     /// </summary>
     public List<float>? Weights { get; set; }
 }

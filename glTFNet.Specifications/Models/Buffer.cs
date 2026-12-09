@@ -4,18 +4,18 @@
 namespace glTFNet.Specifications.Models;
 
 /// <summary>
-/// A buffer points to binary geometry, animation, or skins.
+/// Reference to a binary buffer resource.
 /// </summary>
 [Serializable]
 public class Buffer : GltfChildOfRootProperty
 {
     /// <summary>
-    /// The URI (or IRI) of the buffer.  Relative paths are relative to the current glTF asset.  Instead of referencing an external file, this field **MAY** contain a `data:`-URI.
-    /// </summary>
-    public string? Uri { get; set; }
-
-    /// <summary>
     /// The length of the buffer in bytes.
     /// </summary>
     public required int ByteLength { get; set; }
+
+    /// <summary>
+    /// The identifier used to retrieve the buffer data.
+    /// </summary>
+    public string? Uri { get; set; }
 }

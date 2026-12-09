@@ -30,5 +30,5 @@ public class GltfADOBEMaterialsClearcoatSpecular : glTFNet.Specifications.Models
     /// <summary>
     /// The clearcoat layer's specular intensity texture. These values are sampled from the B channel.
     /// </summary>
-    public glTFNet.Specifications.Models.TextureInfo? ClearcoatSpecularTexture { get; set; }
+    public glTFNet.Specifications.Models.MaterialTextureInfo? ClearcoatSpecularTexture { get; set; }
 }

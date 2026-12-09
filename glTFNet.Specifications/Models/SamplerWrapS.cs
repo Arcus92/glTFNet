@@ -6,15 +6,15 @@ namespace glTFNet.Specifications.Models;
 public enum SamplerWrapS
 {
     /// <summary>
-    /// CLAMP_TO_EDGE
+    /// The normalized range is repeated infinitely.
+    /// </summary>
+    Repeat = 10497,
+    /// <summary>
+    /// The out-of-bounds texture coordinates are clamped.
     /// </summary>
     ClampToEdge = 33071,
     /// <summary>
-    /// MIRRORED_REPEAT
+    /// The normalized range is repeated infinitely, reversing the direction on every repeat.
     /// </summary>
-    MirroredRepeat = 33648,
-    /// <summary>
-    /// REPEAT
-    /// </summary>
-    Repeat = 10497
+    MirroredRepeat = 33648
 }

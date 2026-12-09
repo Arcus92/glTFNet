@@ -10,30 +10,30 @@ namespace glTFNet.Extensions.Khronos.Models.KhrGaussianSplatting;
 public class MeshPrimitiveKHRGaussianSplatting : glTFNet.Specifications.Models.GltfProperty
 {
     /// <summary>
-    /// Property specifying parameters regarding the kernel used to generate the Gaussians.
+    /// The kernel used to generate the Gaussians.
     /// </summary>
-    public required string Kernel { get; set; }
+    public required MeshPrimitiveKHRGaussianSplattingKernel Kernel { get; set; }
 
     /// <summary>
-    /// Property specifying the color space of the spherical harmonics.
+    /// The color space of the reconstructed color values.
     /// </summary>
-    public required string ColorSpace { get; set; }
+    public required MeshPrimitiveKHRGaussianSplattingColorSpace ColorSpace { get; set; }
 
     /// <summary>
-    /// Optional property specifying how to project the Gaussians to achieve a perspective correct value. This property defaults to perspective.
+    /// The projection method for rendering the Gaussians.
     /// </summary>
-    public string? Projection { get; set; }
+    public MeshPrimitiveKHRGaussianSplattingProjection? Projection { get; set; }
 
     /// <inheritdoc cref="Projection"/>
     [System.Text.Json.Serialization.JsonIgnore]
-    public string ProjectionOrDefault => Projection ?? "perspective";
+    public MeshPrimitiveKHRGaussianSplattingProjection ProjectionOrDefault => Projection ?? MeshPrimitiveKHRGaussianSplattingProjection.Perspective;
 
     /// <summary>
-    /// Optional property specifying how to sort the Gaussians during rendering. This property defaults to cameraDistance.
+    /// The sorting method for rendering the Gaussians.
     /// </summary>
-    public string? SortingMethod { get; set; }
+    public MeshPrimitiveKHRGaussianSplattingSortingMethod? SortingMethod { get; set; }
 
     /// <inheritdoc cref="SortingMethod"/>
     [System.Text.Json.Serialization.JsonIgnore]
-    public string SortingMethodOrDefault => SortingMethod ?? "cameraDistance";
+    public MeshPrimitiveKHRGaussianSplattingSortingMethod SortingMethodOrDefault => SortingMethod ?? MeshPrimitiveKHRGaussianSplattingSortingMethod.Cameradistance;
 }

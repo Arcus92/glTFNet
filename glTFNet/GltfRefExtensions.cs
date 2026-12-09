@@ -89,7 +89,7 @@ public static class GltfRefExtensions
         where T : GltfProperty
         where TExtension : class
     {
-        instance.Data.Extensions ??= new Extension();
+        instance.Data.Extensions ??= new Extensions();
         
         if (extension is null)
         {

@@ -4,10 +4,10 @@
 namespace glTFNet.Specifications.Models;
 
 /// <summary>
-/// Reference to a texture.
+/// Texture index and the index of the associated texture coordinate set.
 /// </summary>
 [Serializable]
-public class TextureInfo : GltfProperty
+public class MaterialTextureInfo : GltfProperty
 {
     /// <summary>
     /// The index of the texture.
@@ -15,7 +15,7 @@ public class TextureInfo : GltfProperty
     public required int Index { get; set; }
 
     /// <summary>
-    /// This integer value is used to construct a string in the format `TEXCOORD_&lt;set index&gt;` which is a reference to a key in `mesh.primitives.attributes` (e.g. a value of `0` corresponds to `TEXCOORD_0`). A mesh primitive **MUST** have the corresponding texture coordinate attributes for the material to be applicable to it.
+    /// The index of the texture coordinate set.
     /// </summary>
     public int? TexCoord { get; set; }
 

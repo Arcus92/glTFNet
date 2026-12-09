@@ -27,7 +27,7 @@ Converters = [typeof(glTFNet.Specifications.Converters.Vector2Converter), typeof
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.CameraPerspective))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.CameraType))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.Camera))]
-[System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.Extension))]
+[System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.Extensions))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.Gltf))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.GltfChildOfRootProperty))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.GltfProperty))]
@@ -38,6 +38,7 @@ Converters = [typeof(glTFNet.Specifications.Converters.Vector2Converter), typeof
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.MaterialPbrMetallicRoughness))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.MaterialAlphaMode))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.Material))]
+[System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.MaterialTextureInfo))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.MeshPrimitiveMode))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.MeshPrimitive))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.Mesh))]
@@ -50,7 +51,6 @@ Converters = [typeof(glTFNet.Specifications.Converters.Vector2Converter), typeof
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.Scene))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.Skin))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.Texture))]
-[System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Specifications.Models.TextureInfo))]
 public partial class GltfSerializerContext : System.Text.Json.Serialization.JsonSerializerContext
 {
 }

@@ -4,7 +4,7 @@
 namespace glTFNet.Specifications.Models;
 
 /// <summary>
-/// A view into a buffer generally representing a subset of the buffer.
+/// A span of bytes in a buffer.
 /// </summary>
 [Serializable]
 public class BufferView : GltfChildOfRootProperty
@@ -13,6 +13,11 @@ public class BufferView : GltfChildOfRootProperty
     /// The index of the buffer.
     /// </summary>
     public required int Buffer { get; set; }
+
+    /// <summary>
+    /// The length of the buffer view in bytes.
+    /// </summary>
+    public required int ByteLength { get; set; }
 
     /// <summary>
     /// The offset into the buffer in bytes.
@@ -24,17 +29,12 @@ public class BufferView : GltfChildOfRootProperty
     public int ByteOffsetOrDefault => ByteOffset ?? 0;
 
     /// <summary>
-    /// The length of the bufferView in bytes.
-    /// </summary>
-    public required int ByteLength { get; set; }
-
-    /// <summary>
-    /// The stride, in bytes, between vertex attributes.  When this is not defined, data is tightly packed. When two or more accessors use the same buffer view, this field **MUST** be defined.
+    /// The stride, in bytes, between consecutive vertex attribute values.
     /// </summary>
     public int? ByteStride { get; set; }
 
     /// <summary>
-    /// The hint representing the intended GPU buffer type to use with this buffer view.
+    /// The optional hint specifying buffer view usage.
     /// </summary>
     public BufferViewTarget? Target { get; set; }
 }

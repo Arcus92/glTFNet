@@ -21,7 +21,7 @@ public class MaterialKHRMaterialsClearcoat : glTFNet.Specifications.Models.GltfP
     /// <summary>
     /// The clearcoat layer intensity texture. These values are sampled from the R channel.  The values are linear.  Use value 1.0 if no texture is supplied.
     /// </summary>
-    public glTFNet.Specifications.Models.TextureInfo? ClearcoatTexture { get; set; }
+    public glTFNet.Specifications.Models.MaterialTextureInfo? ClearcoatTexture { get; set; }
 
     /// <summary>
     /// The clearcoat layer roughness of the material.
@@ -35,7 +35,7 @@ public class MaterialKHRMaterialsClearcoat : glTFNet.Specifications.Models.GltfP
     /// <summary>
     /// The clearcoat layer roughness texture. These values are sampled from the G channel.  The values are linear.  Use value 1.0 if no texture is supplied.
     /// </summary>
-    public glTFNet.Specifications.Models.TextureInfo? ClearcoatRoughnessTexture { get; set; }
+    public glTFNet.Specifications.Models.MaterialTextureInfo? ClearcoatRoughnessTexture { get; set; }
 
     /// <summary>
     /// A tangent space normal map for the clearcoat layer.  If desired, this may be a reference to the same normal map used by the base material.  If not supplied, no normal mapping is applied to the clear coat layer.

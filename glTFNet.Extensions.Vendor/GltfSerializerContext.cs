@@ -70,6 +70,8 @@ Converters = [typeof(glTFNet.Specifications.Converters.Vector2Converter), typeof
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Extensions.Vendor.Models.NvMaterialsMdl.MaterialNVMaterialsMdl))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Extensions.Vendor.Models.NvMaterialsMdl.ModuleMimeType))]
 [System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Extensions.Vendor.Models.NvMaterialsMdl.Module))]
+[System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Extensions.Vendor.Models.ExtMeshPrimitiveEdgeVisibility.LineString))]
+[System.Text.Json.Serialization.JsonSerializable(typeof(glTFNet.Extensions.Vendor.Models.ExtMeshPrimitiveEdgeVisibility.PrimitiveEXTMeshPrimitiveEdgeVisibility))]
 public partial class GltfSerializerContext : System.Text.Json.Serialization.JsonSerializerContext
 {
 }

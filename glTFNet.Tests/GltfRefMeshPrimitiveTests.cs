@@ -33,7 +33,7 @@ public class GltfRefMeshPrimitiveTests
             },
         ],
         Materials = [new Material { Name = "material #0" }],
-        Accessors = [new Accessor { Name = "accessor #0", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Short, Count = 0 }]
+        Accessors = [new Accessor { Name = "accessor #0", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Sint16OrSnorm16, Count = 0 }]
     };
     
     // Example glTF model with missing accessor array

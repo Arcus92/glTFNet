@@ -6,27 +6,27 @@ namespace glTFNet.Specifications.Models;
 public enum SamplerMinFilter
 {
     /// <summary>
-    /// NEAREST
+    /// Nearest-neighbor filtering, also known as point filtering, without mipmapping.
     /// </summary>
     Nearest = 9728,
     /// <summary>
-    /// LINEAR
+    /// Linear filtering without mipmapping.
     /// </summary>
     Linear = 9729,
     /// <summary>
-    /// NEAREST_MIPMAP_NEAREST
+    /// Nearest-neighbor filtering from the closest mipmap.
     /// </summary>
     NearestMipmapNearest = 9984,
     /// <summary>
-    /// LINEAR_MIPMAP_NEAREST
+    /// Linear filtering from the closest mipmap.
     /// </summary>
     LinearMipmapNearest = 9985,
     /// <summary>
-    /// NEAREST_MIPMAP_LINEAR
+    /// Nearest-neighbor filtering from the two closest mipmaps followed by linear filtering between them.
     /// </summary>
     NearestMipmapLinear = 9986,
     /// <summary>
-    /// LINEAR_MIPMAP_LINEAR
+    /// Linear filtering from the two closest mipmaps followed by linear filtering between them, also known as trilinear filtering.
     /// </summary>
     LinearMipmapLinear = 9987
 }

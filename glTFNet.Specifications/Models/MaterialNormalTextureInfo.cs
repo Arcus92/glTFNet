@@ -3,11 +3,14 @@
 #pragma warning disable CS1591
 namespace glTFNet.Specifications.Models;
 
+/// <summary>
+/// Tangent-space normal texture index, its scale, and the index of the associated texture coordinate set.
+/// </summary>
 [Serializable]
-public class MaterialNormalTextureInfo : TextureInfo
+public class MaterialNormalTextureInfo : MaterialTextureInfo
 {
     /// <summary>
-    /// The scalar parameter applied to each normal vector of the texture. This value scales the normal vector in X and Y directions using the formula: `scaledNormal =  normalize((&lt;sampled normal texture value&gt; * 2.0 - 1.0) * vec3(&lt;normal scale&gt;, &lt;normal scale&gt;, 1.0))`.
+    /// The scalar parameter applied to each normal vector of the texture. This value scales the normal vector in X and Y directions after it is reconstructed from the texture's RGB values.
     /// </summary>
     public float? Scale { get; set; }
 

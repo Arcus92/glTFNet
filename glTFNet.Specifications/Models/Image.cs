@@ -4,23 +4,23 @@
 namespace glTFNet.Specifications.Models;
 
 /// <summary>
-/// Image data used to create a texture. Image **MAY** be referenced by an URI (or IRI) or a buffer view index.
+/// Reference to an image resource.
 /// </summary>
 [Serializable]
 public class Image : GltfChildOfRootProperty
 {
     /// <summary>
-    /// The URI (or IRI) of the image.  Relative paths are relative to the current glTF asset.  Instead of referencing an external file, this field **MAY** contain a `data:`-URI. This field **MUST NOT** be defined when `bufferView` is defined.
+    /// The index of the buffer view that contains the image data. Not applicable to images sourced from IRIs.
     /// </summary>
-    public string? Uri { get; set; }
+    public int? BufferView { get; set; }
 
     /// <summary>
-    /// The image's media type. This field **MUST** be defined when `bufferView` is defined.
+    /// The media type of the image. Required when the image is sourced from a buffer view.
     /// </summary>
     public ImageMimeType? MimeType { get; set; }
 
     /// <summary>
-    /// The index of the bufferView that contains the image. This field **MUST NOT** be defined when `uri` is defined.
+    /// The identifier used to retrieve the image data. Not applicable to images sourced from buffer views.
     /// </summary>
-    public int? BufferView { get; set; }
+    public string? Uri { get; set; }
 }

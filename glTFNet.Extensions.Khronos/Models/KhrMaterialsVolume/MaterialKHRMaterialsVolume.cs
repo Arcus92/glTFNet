@@ -21,7 +21,7 @@ public class MaterialKHRMaterialsVolume : glTFNet.Specifications.Models.GltfProp
     /// <summary>
     /// A texture that defines the thickness of the volume, stored in the G channel. Will be multiplied by thicknessFactor.
     /// </summary>
-    public glTFNet.Specifications.Models.TextureInfo? ThicknessTexture { get; set; }
+    public glTFNet.Specifications.Models.MaterialTextureInfo? ThicknessTexture { get; set; }
 
     /// <summary>
     /// Density of the medium given as the average distance that light travels in the medium before interacting with a particle. The value is given in world space. When undefined, the value is assumed to be infinite.

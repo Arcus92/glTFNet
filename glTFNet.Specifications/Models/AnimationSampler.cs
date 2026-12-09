@@ -4,18 +4,18 @@
 namespace glTFNet.Specifications.Models;
 
 /// <summary>
-/// An animation sampler combines timestamps with a sequence of output values and defines an interpolation algorithm.
+/// Combination of timestamps, keyframe data, and the interpolation mode.
 /// </summary>
 [Serializable]
 public class AnimationSampler : GltfProperty
 {
     /// <summary>
-    /// The index of an accessor containing keyframe timestamps. The accessor **MUST** be of scalar type with floating-point components. The values represent time in seconds with `time[0] &gt;= 0.0`, and strictly increasing values, i.e., `time[n + 1] &gt; time[n]`.
+    /// The index of the accessor providing keyframe timestamps.
     /// </summary>
     public required int Input { get; set; }
 
     /// <summary>
-    /// Interpolation algorithm.
+    /// Interpolation mode used to compute animated property values between keyframes.
     /// </summary>
     public AnimationSamplerInterpolation? Interpolation { get; set; }
 
@@ -24,7 +24,7 @@ public class AnimationSampler : GltfProperty
     public AnimationSamplerInterpolation InterpolationOrDefault => Interpolation ?? AnimationSamplerInterpolation.Linear;
 
     /// <summary>
-    /// The index of an accessor, containing keyframe output values.
+    /// The index of the accessor providing keyframe property values and additional values as needed by the interpolation mode.
     /// </summary>
     public required int Output { get; set; }
 }

@@ -10,17 +10,17 @@ namespace glTFNet.Specifications.Models;
 public class Sampler : GltfChildOfRootProperty
 {
     /// <summary>
-    /// Magnification filter.
+    /// Filter used when the texture's rendered dimensions are greater than its original dimensions.
     /// </summary>
     public SamplerMagFilter? MagFilter { get; set; }
 
     /// <summary>
-    /// Minification filter.
+    /// Filter used when the texture's rendered dimensions are less than its original dimensions.
     /// </summary>
     public SamplerMinFilter? MinFilter { get; set; }
 
     /// <summary>
-    /// S (U) wrapping mode.  All valid values correspond to WebGL enums.
+    /// Wrapping mode for horizontal texture coordinates less than zero or greater than or equal to one.
     /// </summary>
     public SamplerWrapS? WrapS { get; set; }
 
@@ -29,7 +29,7 @@ public class Sampler : GltfChildOfRootProperty
     public SamplerWrapS WrapSOrDefault => WrapS ?? SamplerWrapS.Repeat;
 
     /// <summary>
-    /// T (V) wrapping mode.
+    /// Wrapping mode for vertical texture coordinates less than zero or greater than or equal to one.
     /// </summary>
     public SamplerWrapT? WrapT { get; set; }
 

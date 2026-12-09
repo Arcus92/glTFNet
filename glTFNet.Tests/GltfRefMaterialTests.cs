@@ -18,7 +18,7 @@ public class GltfRefMaterialTests
                 PbrMetallicRoughness = new MaterialPbrMetallicRoughness(),
                 NormalTexture = new MaterialNormalTextureInfo { Index = 0 },
                 OcclusionTexture = new MaterialOcclusionTextureInfo { Index = 0 },
-                EmissiveTexture = new TextureInfo { Index = 0 }
+                EmissiveTexture = new MaterialTextureInfo { Index = 0 }
             },
             new Material { Name = "material #1" }
         ],

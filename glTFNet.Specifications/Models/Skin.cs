@@ -10,17 +10,17 @@ namespace glTFNet.Specifications.Models;
 public class Skin : GltfChildOfRootProperty
 {
     /// <summary>
-    /// The index of the accessor containing the floating-point 4x4 inverse-bind matrices. Its `accessor.count` property **MUST** be greater than or equal to the number of elements of the `joints` array. When undefined, each matrix is a 4x4 identity matrix.
+    /// The index of the accessor providing the inverse bind matrices. When undefined, all inverse bind matrices are identity.
     /// </summary>
     public int? InverseBindMatrices { get; set; }
 
     /// <summary>
-    /// The index of the node used as a skeleton root. The node **MUST** be the closest common root of the joints hierarchy or a direct or indirect parent node of the closest common root.
-    /// </summary>
-    public int? Skeleton { get; set; }
-
-    /// <summary>
-    /// Indices of skeleton nodes, used as joints in this skin.
+    /// Indices of the joint nodes.
     /// </summary>
     public required List<int> Joints { get; set; }
+
+    /// <summary>
+    /// The index of the node to use as the skeleton root.
+    /// </summary>
+    public int? Skeleton { get; set; }
 }

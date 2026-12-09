@@ -4,18 +4,18 @@
 namespace glTFNet.Specifications.Models;
 
 /// <summary>
-/// A texture and its sampler.
+/// Combination of the texture's source and sampler.
 /// </summary>
 [Serializable]
 public class Texture : GltfChildOfRootProperty
 {
     /// <summary>
-    /// The index of the sampler used by this texture. When undefined, a sampler with repeat wrapping and auto filtering **SHOULD** be used.
+    /// The index of the sampler.
     /// </summary>
     public int? Sampler { get; set; }
 
     /// <summary>
-    /// The index of the image used by this texture. When undefined, an extension or other mechanism **SHOULD** supply an alternate texture source, otherwise behavior is undefined.
+    /// The index of the image.
     /// </summary>
     public int? Source { get; set; }
 }

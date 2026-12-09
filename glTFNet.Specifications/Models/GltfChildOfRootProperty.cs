@@ -3,11 +3,14 @@
 #pragma warning disable CS1591
 namespace glTFNet.Specifications.Models;
 
+/// <summary>
+/// Common type for all glTF JSON objects that are elements of top-level arrays.
+/// </summary>
 [Serializable]
 public class GltfChildOfRootProperty : GltfProperty
 {
     /// <summary>
-    /// The user-defined name of this object.  This is not necessarily unique, e.g., an accessor and a buffer could have the same name, or two accessors could even have the same name.
+    /// The user-defined object name.
     /// </summary>
     public string? Name { get; set; }
 }

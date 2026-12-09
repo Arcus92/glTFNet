@@ -3,11 +3,14 @@
 #pragma warning disable CS1591
 namespace glTFNet.Specifications.Models;
 
+/// <summary>
+/// Occlusion texture index, its strength, and the index of the associated texture coordinate set.
+/// </summary>
 [Serializable]
-public class MaterialOcclusionTextureInfo : TextureInfo
+public class MaterialOcclusionTextureInfo : MaterialTextureInfo
 {
     /// <summary>
-    /// A scalar parameter controlling the amount of occlusion applied. A value of `0.0` means no occlusion. A value of `1.0` means full occlusion. This value affects the final occlusion value as: `1.0 + strength * (&lt;sampled occlusion texture value&gt; - 1.0)`.
+    /// A scalar parameter controlling the amount of occlusion applied. A value of zero means no occlusion; a value of one means the occlusion value sampled from the occlusion texture; intermediate values interpolate the occlusion linearly.
     /// </summary>
     public float? Strength { get; set; }
 

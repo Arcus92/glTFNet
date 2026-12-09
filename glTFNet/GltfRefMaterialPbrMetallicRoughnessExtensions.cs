@@ -14,7 +14,7 @@ public static class GltfRefMaterialPbrMetallicRoughnessExtensions
     /// </summary>
     /// <param name="instance">The glTF pbr material reference.</param>
     /// <value>Returns the texture info.</value>
-    public static GltfRef<TextureInfo>? BaseColorTexture(this GltfRef<MaterialPbrMetallicRoughness> instance)
+    public static GltfRef<MaterialTextureInfo>? BaseColorTexture(this GltfRef<MaterialPbrMetallicRoughness> instance)
     {
         if (instance.Data.BaseColorTexture is null)
         {
@@ -30,7 +30,7 @@ public static class GltfRefMaterialPbrMetallicRoughnessExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the texture info if found.</param>
     /// <returns>Returns true, if the texture info was found.</returns>
-    public static bool HasBaseColorTexture(this GltfRef<MaterialPbrMetallicRoughness> instance, out GltfRef<TextureInfo> result) =>
+    public static bool HasBaseColorTexture(this GltfRef<MaterialPbrMetallicRoughness> instance, out GltfRef<MaterialTextureInfo> result) =>
         instance.BaseColorTexture().TryGetValue(out result);
 
     /// <summary>
@@ -38,7 +38,7 @@ public static class GltfRefMaterialPbrMetallicRoughnessExtensions
     /// </summary>
     /// <param name="instance">The glTF pbr material reference.</param>
     /// <value>Returns the texture info.</value>
-    public static GltfRef<TextureInfo>? MetallicRoughnessTexture(this GltfRef<MaterialPbrMetallicRoughness> instance)
+    public static GltfRef<MaterialTextureInfo>? MetallicRoughnessTexture(this GltfRef<MaterialPbrMetallicRoughness> instance)
     {
         if (instance.Data.MetallicRoughnessTexture is null)
         {
@@ -54,6 +54,6 @@ public static class GltfRefMaterialPbrMetallicRoughnessExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the texture info if found.</param>
     /// <returns>Returns true, if the texture info was found.</returns>
-    public static bool HasMetallicRoughnessTexture(this GltfRef<MaterialPbrMetallicRoughness> instance, out GltfRef<TextureInfo> result) =>
+    public static bool HasMetallicRoughnessTexture(this GltfRef<MaterialPbrMetallicRoughness> instance, out GltfRef<MaterialTextureInfo> result) =>
         instance.MetallicRoughnessTexture().TryGetValue(out result);
 }

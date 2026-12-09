@@ -86,7 +86,7 @@ public static class GltfRefMaterialExtensions
     /// </summary>
     /// <param name="instance">The glTF material reference.</param>
     /// <value>Returns the texture info.</value>
-    public static GltfRef<TextureInfo>? EmissiveTexture(this GltfRef<Material> instance)
+    public static GltfRef<MaterialTextureInfo>? EmissiveTexture(this GltfRef<Material> instance)
     {
         if (instance.Data.EmissiveTexture is null)
         {
@@ -102,6 +102,6 @@ public static class GltfRefMaterialExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the texture info if found.</param>
     /// <returns>Returns true, if the texture info was found.</returns>
-    public static bool HasEmissiveTexture(this GltfRef<Material> instance, out GltfRef<TextureInfo> result) =>
+    public static bool HasEmissiveTexture(this GltfRef<Material> instance, out GltfRef<MaterialTextureInfo> result) =>
         instance.EmissiveTexture().TryGetValue(out result);
 }

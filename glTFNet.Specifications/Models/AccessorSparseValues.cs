@@ -4,18 +4,18 @@
 namespace glTFNet.Specifications.Models;
 
 /// <summary>
-/// An object pointing to a buffer view containing the deviating accessor values. The number of elements is equal to `accessor.sparse.count` times number of components. The elements have the same component type as the base accessor. The elements are tightly packed. Data **MUST** be aligned following the same rules as the base accessor.
+/// The descriptor of the source of replacement elements.
 /// </summary>
 [Serializable]
 public class AccessorSparseValues : GltfProperty
 {
     /// <summary>
-    /// The index of the bufferView with sparse values. The referenced buffer view **MUST NOT** have its `target` or `byteStride` properties defined.
+    /// The index of the buffer view containing replacement accessor elements.
     /// </summary>
     public required int BufferView { get; set; }
 
     /// <summary>
-    /// The offset relative to the start of the bufferView in bytes.
+    /// The offset into the buffer view in bytes.
     /// </summary>
     public int? ByteOffset { get; set; }
 

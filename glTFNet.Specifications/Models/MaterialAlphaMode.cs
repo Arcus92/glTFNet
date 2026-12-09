@@ -7,18 +7,18 @@ namespace glTFNet.Specifications.Models;
 public enum MaterialAlphaMode
 {
     /// <summary>
-    /// The alpha value is ignored, and the rendered output is fully opaque.
+    /// The alpha value is used to composite the source and destination areas. The rendered output is combined with the background using the alpha over operator.
     /// </summary>
-    [System.Runtime.Serialization.EnumMember(Value = "OPAQUE")]
-    Opaque,
+    [System.Runtime.Serialization.EnumMember(Value = "BLEND")]
+    Blend,
     /// <summary>
-    /// The rendered output is either fully opaque or fully transparent depending on the alpha value and the specified `alphaCutoff` value; the exact appearance of the edges **MAY** be subject to implementation-specific techniques such as "`Alpha-to-Coverage`".
+    /// If the alpha value is greater than or equal to the alpha cutoff value, the material is rendered as fully opaque; otherwise, it is rendered as fully transparent.
     /// </summary>
     [System.Runtime.Serialization.EnumMember(Value = "MASK")]
     Mask,
     /// <summary>
-    /// The alpha value is used to composite the source and destination areas. The rendered output is combined with the background using the normal painting operation (i.e. the Porter and Duff over operator).
+    /// The alpha value is ignored, and the rendered output is fully opaque.
     /// </summary>
-    [System.Runtime.Serialization.EnumMember(Value = "BLEND")]
-    Blend
+    [System.Runtime.Serialization.EnumMember(Value = "OPAQUE")]
+    Opaque
 }

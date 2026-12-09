@@ -30,5 +30,5 @@ public class MaterialKHRMaterialsAnisotropy : glTFNet.Specifications.Models.Gltf
     /// <summary>
     /// The anisotropy texture. Red and green channels represent the anisotropy direction in $[-1, 1]$ tangent, bitangent space, to be rotated by the anisotropy rotation. The blue channel contains strength as $[0, 1]$ to be multiplied by the anisotropy strength.
     /// </summary>
-    public glTFNet.Specifications.Models.TextureInfo? AnisotropyTexture { get; set; }
+    public glTFNet.Specifications.Models.MaterialTextureInfo? AnisotropyTexture { get; set; }
 }

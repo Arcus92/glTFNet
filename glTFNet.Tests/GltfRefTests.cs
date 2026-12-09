@@ -26,7 +26,7 @@ public class GltfRefTests
         [
             new Accessor
             {
-                Type = AccessorType.Vec3, ComponentType = AccessorComponentType.Float, Count = 0, Name = "accessor #0"
+                Type = AccessorType.Vec3, ComponentType = AccessorComponentType.Float32, Count = 0, Name = "accessor #0"
             }
         ],
         Animations = [new Animation { Name = "animation #0", Channels = [], Samplers = [] }],

@@ -6,27 +6,27 @@ namespace glTFNet.Specifications.Models;
 public enum AccessorComponentType
 {
     /// <summary>
-    /// BYTE
+    /// 8-bit signed integer (sint8) or 8-bit signed normalized integer (snorm8).
     /// </summary>
-    Byte = 5120,
+    Sint8OrSnorm8 = 5120,
     /// <summary>
-    /// UNSIGNED_BYTE
+    /// 8-bit unsigned integer (uint8) or 8-bit unsigned normalized integer (unorm8).
     /// </summary>
-    UnsignedByte = 5121,
+    Uint8OrUnorm8 = 5121,
     /// <summary>
-    /// SHORT
+    /// 16-bit signed integer (sint16) or 16-bit signed normalized integer (snorm16).
     /// </summary>
-    Short = 5122,
+    Sint16OrSnorm16 = 5122,
     /// <summary>
-    /// UNSIGNED_SHORT
+    /// 16-bit unsigned integer (uint16) or 16-bit unsigned normalized integer (unorm16).
     /// </summary>
-    UnsignedShort = 5123,
+    Uint16OrUnorm16 = 5123,
     /// <summary>
-    /// UNSIGNED_INT
+    /// 32-bit unsigned integer (uint32).
     /// </summary>
-    UnsignedInt = 5125,
+    Uint32 = 5125,
     /// <summary>
-    /// FLOAT
+    /// 32-bit floating-point number (float32) in IEEE 754 single-precision format (binary32).
     /// </summary>
-    Float = 5126
+    Float32 = 5126
 }

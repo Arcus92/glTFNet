@@ -21,5 +21,5 @@ public class MaterialKHRMaterialsTransmission : glTFNet.Specifications.Models.Gl
     /// <summary>
     /// A texture that defines the transmission percentage of the surface, sampled from the R channel. These values are linear, and will be multiplied by transmissionFactor. This indicates the percentage of non-specularly reflected light that is transmitted through the surface. i.e. of the light that penetrates a surface (isn't specularly reflected), this is the percentage is transmitted and not diffusely re-emitted.
     /// </summary>
-    public glTFNet.Specifications.Models.TextureInfo? TransmissionTexture { get; set; }
+    public glTFNet.Specifications.Models.MaterialTextureInfo? TransmissionTexture { get; set; }
 }

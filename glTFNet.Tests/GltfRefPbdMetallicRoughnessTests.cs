@@ -17,8 +17,8 @@ public class GltfRefPbdMetallicRoughnessTests
                 Name = "material #0",
                 PbrMetallicRoughness = new MaterialPbrMetallicRoughness
                 {
-                    BaseColorTexture = new TextureInfo { Index = 0 },
-                    MetallicRoughnessTexture = new TextureInfo { Index = 0 },
+                    BaseColorTexture = new MaterialTextureInfo { Index = 0 },
+                    MetallicRoughnessTexture = new MaterialTextureInfo { Index = 0 },
                 }
             },
             new Material

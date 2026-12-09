@@ -4,18 +4,18 @@
 namespace glTFNet.Specifications.Models;
 
 /// <summary>
-/// A keyframe animation.
+/// Descriptors of the animated properties (channels) and their keyframe data (samplers).
 /// </summary>
 [Serializable]
 public class Animation : GltfChildOfRootProperty
 {
     /// <summary>
-    /// An array of animation channels. An animation channel combines an animation sampler with a target property being animated. Different channels of the same animation **MUST NOT** have the same targets.
+    /// An array of animation channels.
     /// </summary>
     public required List<AnimationChannel> Channels { get; set; }
 
     /// <summary>
-    /// An array of animation samplers. An animation sampler combines timestamps with a sequence of output values and defines an interpolation algorithm.
+    /// An array of animation samplers.
     /// </summary>
     public required List<AnimationSampler> Samplers { get; set; }
 }

@@ -6,11 +6,11 @@ namespace glTFNet.Specifications.Models;
 public enum BufferViewTarget
 {
     /// <summary>
-    /// ARRAY_BUFFER
+    /// The buffer view is used for vertex attributes.
     /// </summary>
-    ArrayBuffer = 34962,
+    VertexArray = 34962,
     /// <summary>
-    /// ELEMENT_ARRAY_BUFFER
+    /// The buffer view is used for vertex indices.
     /// </summary>
-    ElementArrayBuffer = 34963
+    ElementArray = 34963
 }

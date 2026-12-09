@@ -21,7 +21,7 @@ public class GltfADOBEMaterialsThinTransparency : glTFNet.Specifications.Models.
     /// <summary>
     /// The percentage of non-specularly reflected light that is transmitted through the surface. i.e. of the light that penetrates a surface (isn't specularly reflected), what percentage is transmitted and not diffusely re-emitted from the surface? This will be multiplied by the transmissionFactor.
     /// </summary>
-    public glTFNet.Specifications.Models.TextureInfo? TransmissionTexture { get; set; }
+    public glTFNet.Specifications.Models.MaterialTextureInfo? TransmissionTexture { get; set; }
 
     /// <summary>
     /// The average index of refraction of the material, ignoring differences between frequencies of light. Default of 1.33 is for liquid water.

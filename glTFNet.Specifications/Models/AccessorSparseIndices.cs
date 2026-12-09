@@ -4,18 +4,18 @@
 namespace glTFNet.Specifications.Models;
 
 /// <summary>
-/// An object pointing to a buffer view containing the indices of deviating accessor values. The number of indices is equal to `accessor.sparse.count`. Indices **MUST** strictly increase.
+/// The descriptor of the indices of replaced accessor elements.
 /// </summary>
 [Serializable]
 public class AccessorSparseIndices : GltfProperty
 {
     /// <summary>
-    /// The index of the buffer view with sparse indices. The referenced buffer view **MUST NOT** have its `target` or `byteStride` properties defined. The buffer view and the optional `byteOffset` **MUST** be aligned to the `componentType` byte length.
+    /// The index of the buffer view containing the indices of the replaced elements.
     /// </summary>
     public required int BufferView { get; set; }
 
     /// <summary>
-    /// The offset relative to the start of the buffer view in bytes.
+    /// The offset into the buffer view in bytes.
     /// </summary>
     public int? ByteOffset { get; set; }
 
@@ -24,7 +24,7 @@ public class AccessorSparseIndices : GltfProperty
     public int ByteOffsetOrDefault => ByteOffset ?? 0;
 
     /// <summary>
-    /// The indices data type.
+    /// The data type of the indices of the replaced elements.
     /// </summary>
     public required AccessorSparseIndicesComponentType ComponentType { get; set; }
 }
