@@ -10,7 +10,7 @@ public class GltfRefImageTests
     private static readonly Gltf Model = new()
     {
         Asset = new Asset { Version = "2.0" },
-        Images = 
+        Images =
         [
             new Image { Name = "image #0", BufferView = 0 },
             new Image { Name = "image #1" }
@@ -29,7 +29,7 @@ public class GltfRefImageTests
         Assert.AreEqual(0, bufferView!.Value.Index);
         Assert.AreEqual("bufferView #0", bufferView.Value.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Image_BufferView_Empty()
     {
@@ -39,7 +39,7 @@ public class GltfRefImageTests
         var bufferView = item.BufferView();
         Assert.IsFalse(bufferView.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_Image_HasBufferView()
     {
@@ -50,7 +50,7 @@ public class GltfRefImageTests
         Assert.AreEqual(0, bufferView.Index);
         Assert.AreEqual("bufferView #0", bufferView.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Image_HasBufferView_Empty()
     {

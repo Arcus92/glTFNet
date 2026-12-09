@@ -16,7 +16,7 @@ public class GltfRefNodeTests
             new Node { Name = "node #1" }
         ],
         Cameras = [new Camera { Name = "camera #0", Type = CameraType.Perspective }],
-        Meshes = [new Mesh{ Name = "mesh #0", Primitives = [] }]
+        Meshes = [new Mesh { Name = "mesh #0", Primitives = [] }]
     };
 
     [TestMethod]
@@ -30,7 +30,7 @@ public class GltfRefNodeTests
         Assert.AreEqual(1, children[0].Index);
         Assert.AreEqual("node #1", children[0].Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Node_Children_Empty()
     {
@@ -40,7 +40,7 @@ public class GltfRefNodeTests
         var children = item.Children();
         Assert.AreEqual(0, children.Count);
     }
-    
+
     [TestMethod]
     public void GltfRef_Node_Camera()
     {
@@ -52,7 +52,7 @@ public class GltfRefNodeTests
         Assert.AreEqual(0, camera!.Value.Index);
         Assert.AreEqual("camera #0", camera.Value.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Node_Camera_Empty()
     {
@@ -62,7 +62,7 @@ public class GltfRefNodeTests
         var camera = item.Camera();
         Assert.IsFalse(camera.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_Node_HasCamera()
     {
@@ -73,7 +73,7 @@ public class GltfRefNodeTests
         Assert.AreEqual(0, camera.Index);
         Assert.AreEqual("camera #0", camera.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Node_HasCamera_Empty()
     {
@@ -83,7 +83,7 @@ public class GltfRefNodeTests
         Assert.IsFalse(item.HasCamera(out var camera));
         Assert.IsNull(camera.Data);
     }
-    
+
     [TestMethod]
     public void GltfRef_Node_Mesh()
     {
@@ -95,7 +95,7 @@ public class GltfRefNodeTests
         Assert.AreEqual(0, mesh!.Value.Index);
         Assert.AreEqual("mesh #0", mesh.Value.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Node_Mesh_Empty()
     {
@@ -105,7 +105,7 @@ public class GltfRefNodeTests
         var mesh = item.Mesh();
         Assert.IsFalse(mesh.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_Node_HasMesh()
     {
@@ -116,7 +116,7 @@ public class GltfRefNodeTests
         Assert.AreEqual(0, mesh.Index);
         Assert.AreEqual("mesh #0", mesh.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Node_HasMesh_Empty()
     {

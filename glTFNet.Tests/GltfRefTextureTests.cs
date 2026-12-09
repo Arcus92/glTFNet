@@ -10,13 +10,13 @@ public class GltfRefTextureTests
     private static readonly Gltf Model = new()
     {
         Asset = new Asset { Version = "2.0" },
-        Textures = 
+        Textures =
         [
             new Texture { Name = "texture #0", Source = 0, Sampler = 0 },
-            new Texture { Name = "texture #1" } 
+            new Texture { Name = "texture #1" }
         ],
-        Images = [ new Image { Name = "image #0" } ],
-        Samplers = [ new Sampler { Name = "sampler #0" } ]
+        Images = [new Image { Name = "image #0" }],
+        Samplers = [new Sampler { Name = "sampler #0" }]
     };
 
     [TestMethod]
@@ -30,7 +30,7 @@ public class GltfRefTextureTests
         Assert.AreEqual(0, source!.Value.Index);
         Assert.AreEqual("image #0", source.Value.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Texture_Source_Empty()
     {
@@ -40,7 +40,7 @@ public class GltfRefTextureTests
         var source = item.Source();
         Assert.IsFalse(source.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_Texture_HasSource()
     {
@@ -51,7 +51,7 @@ public class GltfRefTextureTests
         Assert.AreEqual(0, source.Index);
         Assert.AreEqual("image #0", source.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Texture_HasSource_Empty()
     {
@@ -61,7 +61,7 @@ public class GltfRefTextureTests
         Assert.IsFalse(item.HasSource(out var source));
         Assert.IsNull(source.Data);
     }
-    
+
     [TestMethod]
     public void GltfRef_Texture_Sampler()
     {
@@ -73,7 +73,7 @@ public class GltfRefTextureTests
         Assert.AreEqual(0, sampler!.Value.Index);
         Assert.AreEqual("sampler #0", sampler.Value.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Texture_Sampler_Empty()
     {
@@ -83,7 +83,7 @@ public class GltfRefTextureTests
         var sampler = item.Sampler();
         Assert.IsFalse(sampler.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_Texture_HasSampler()
     {
@@ -94,7 +94,7 @@ public class GltfRefTextureTests
         Assert.AreEqual(0, sampler.Index);
         Assert.AreEqual("sampler #0", sampler.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Texture_HasSampler_Empty()
     {

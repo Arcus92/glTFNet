@@ -6,7 +6,7 @@ using JetBrains.Annotations;
 namespace glTFNet.IO;
 
 /// <summary>
-/// Gets a loaded buffer view.
+///     Gets a loaded buffer view.
 /// </summary>
 /// <param name="data">The initial data.</param>
 /// <param name="bufferView">The parent buffer view.</param>
@@ -14,17 +14,17 @@ namespace glTFNet.IO;
 public class GltfBufferView(byte[] data, BufferView bufferView)
 {
     /// <summary>
-    /// Gets the binary data.
+    ///     Gets the binary data.
     /// </summary>
     public byte[] Data { get; } = data;
 
     /// <summary>
-    /// Gets the buffer view model.
+    ///     Gets the buffer view model.
     /// </summary>
     public BufferView BufferView { get; } = bufferView;
 
     /// <summary>
-    /// Returns a new memory stream from this buffer.
+    ///     Returns a new memory stream from this buffer.
     /// </summary>
     /// <returns>Returns the new memory stream.</returns>
     public Stream AsStream()
@@ -33,7 +33,7 @@ public class GltfBufferView(byte[] data, BufferView bufferView)
     }
 
     /// <summary>
-    /// Reads the values for the given accessor.
+    ///     Reads the values for the given accessor.
     /// </summary>
     /// <param name="accessor">The accessor to read.</param>
     /// <typeparam name="T">The value type.</typeparam>
@@ -43,33 +43,30 @@ public class GltfBufferView(byte[] data, BufferView bufferView)
         var structSize = Unsafe.SizeOf<T>();
         var elementSize = GetElementSize(accessor.Type, accessor.ComponentType);
         if (structSize != elementSize)
-        {
-            throw new ArgumentException($"The accessor reads {elementSize} bytes, but {nameof(T)} requires {structSize} bytes.");
-        }
+            throw new ArgumentException(
+                $"The accessor reads {elementSize} bytes, but {nameof(T)} requires {structSize} bytes.");
 
         var count = accessor.Count;
         var offset = accessor.ByteOffsetOrDefault;
         var stride = BufferView.ByteStride ?? elementSize;
-        
+
         // Reads the data
         var result = new T[count];
         fixed (byte* ptr = &Data[offset])
         {
-            for (var i = 0; i < count; i++)
-            {
-                result[i] = Unsafe.Read<T>(ptr + i * stride);
-            }
+            for (var i = 0; i < count; i++) result[i] = Unsafe.Read<T>(ptr + i * stride);
         }
+
         return result;
     }
-    
+
     /// <summary>
-    /// Reads the values for the given accessor.
+    ///     Reads the values for the given accessor.
     /// </summary>
     /// <remarks>
-    /// Only Scalar is fully supported! Vec2, Vec3, Vec4 and Mat4x4 only support float values. Mat2x2 and Mat3x3
-    /// are not supported.<br/>
-    /// You can use <see cref="Read{T}"/> to pass a custom struct with the given length to bypass this limitation.
+    ///     Only Scalar is fully supported! Vec2, Vec3, Vec4 and Mat4x4 only support float values. Mat2x2 and Mat3x3
+    ///     are not supported.<br />
+    ///     You can use <see cref="Read{T}" /> to pass a custom struct with the given length to bypass this limitation.
     /// </remarks>
     /// <param name="accessor">The accessor to read.</param>
     /// <returns>Returns the values.</returns>
@@ -88,15 +85,16 @@ public class GltfBufferView(byte[] data, BufferView bufferView)
                 _ => throw new NotSupportedException($"Unsupported accessor type: {accessor.ComponentType}")
             },
             AccessorType.Vec2 when accessor.ComponentType == AccessorComponentType.Float32 => Read<Vector2>(accessor),
-            AccessorType.Vec3 when accessor.ComponentType == AccessorComponentType.Float32 => Read<Vector3>(accessor), 
-            AccessorType.Vec4 when accessor.ComponentType == AccessorComponentType.Float32 => Read<Vector4>(accessor), 
+            AccessorType.Vec3 when accessor.ComponentType == AccessorComponentType.Float32 => Read<Vector3>(accessor),
+            AccessorType.Vec4 when accessor.ComponentType == AccessorComponentType.Float32 => Read<Vector4>(accessor),
             AccessorType.Mat4 when accessor.ComponentType == AccessorComponentType.Float32 => Read<Matrix4x4>(accessor),
-            _ => throw new NotSupportedException($"Unsupported accessor type and component type combination: {accessor.ComponentType}-{accessor.ComponentType}")
+            _ => throw new NotSupportedException(
+                $"Unsupported accessor type and component type combination: {accessor.ComponentType}-{accessor.ComponentType}")
         };
     }
 
     /// <summary>
-    /// Gets the size in bytes for the element defined by the accessor type and component type.
+    ///     Gets the size in bytes for the element defined by the accessor type and component type.
     /// </summary>
     /// <param name="type">The accessor defines how many components are used per element.</param>
     /// <param name="componentType">The component type defines how many bytes a single component uses.</param>
@@ -107,9 +105,9 @@ public class GltfBufferView(byte[] data, BufferView bufferView)
         var componentSize = GetComponentSize(componentType);
         return componentSize * componentCount;
     }
-    
+
     /// <summary>
-    /// Gets the size in bytes for the given component type.
+    ///     Gets the size in bytes for the given component type.
     /// </summary>
     /// <param name="componentType">The component type defines how many bytes a single component uses.</param>
     /// <returns>Returns the size of the component in bytes.</returns>
@@ -126,9 +124,9 @@ public class GltfBufferView(byte[] data, BufferView bufferView)
             _ => throw new ArgumentOutOfRangeException(nameof(componentType), componentType, null)
         };
     }
-    
+
     /// <summary>
-    /// Gets the number of components per element.
+    ///     Gets the number of components per element.
     /// </summary>
     /// <param name="type">The accessor defines how many components are used per element.</param>
     /// <returns>Returns the element.</returns>

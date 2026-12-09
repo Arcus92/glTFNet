@@ -10,35 +10,35 @@ public class GltfRefTextureInfoTests
     private static readonly Gltf Model = new()
     {
         Asset = new Asset { Version = "2.0" },
-        Materials = 
+        Materials =
         [
             new Material
             {
                 Name = "material #0",
                 PbrMetallicRoughness = new MaterialPbrMetallicRoughness
                 {
-                    BaseColorTexture = new MaterialTextureInfo { Index = 0 },
+                    BaseColorTexture = new MaterialTextureInfo { Index = 0 }
                 }
             }
         ],
-        Textures = 
+        Textures =
         [
-            new Texture { Name = "texture #0" },
+            new Texture { Name = "texture #0" }
         ]
     };
-    
+
     // Example glTF model with missing texture array
     private static readonly Gltf Empty = new()
     {
         Asset = new Asset { Version = "2.0" },
-        Materials = 
+        Materials =
         [
             new Material
             {
                 Name = "material #0",
                 PbrMetallicRoughness = new MaterialPbrMetallicRoughness
                 {
-                    BaseColorTexture = new MaterialTextureInfo { Index = 0 },
+                    BaseColorTexture = new MaterialTextureInfo { Index = 0 }
                 }
             }
         ]
@@ -55,7 +55,7 @@ public class GltfRefTextureInfoTests
         Assert.AreEqual(0, texture!.Value.Index);
         Assert.AreEqual("texture #0", texture.Value.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_TextureInfo_Texture_Empty()
     {
@@ -65,7 +65,7 @@ public class GltfRefTextureInfoTests
         var texture = item.Texture();
         Assert.IsFalse(texture.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_TextureInfo_HasTexture()
     {
@@ -76,7 +76,7 @@ public class GltfRefTextureInfoTests
         Assert.AreEqual(0, texture.Index);
         Assert.AreEqual("texture #0", texture.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_TextureInfo_HasTexture_Empty()
     {

@@ -9,15 +9,19 @@ const string jsonSerializerContextClassName = "GltfSerializerContext";
 
 // Defines JSON converters added to the serializer contexts
 const string converterNamespace = "glTFNet.Specifications.Converters";
-string[] jsonConverterNames = ["Vector2Converter", "Vector3Converter", "Vector4Converter", "QuaternionConverter", "Matrix4x4Converter"];
+string[] jsonConverterNames =
+    ["Vector2Converter", "Vector3Converter", "Vector4Converter", "QuaternionConverter", "Matrix4x4Converter"];
 
 // Load all schema files
 var analyser = new SchemaAnalyser();
 
 await AnalyseSchemaDirectory(Path.Combine(inputDirectory, "specification/2.0/schema"), "glTFNet.Specifications.Models");
-await AnalyseExtensionDirectory(Path.Combine(inputDirectory, "extensions/2.0/Archived"), "glTFNet.Extensions.Archived.Models");
-await AnalyseExtensionDirectory(Path.Combine(inputDirectory, "extensions/2.0/Khronos"), "glTFNet.Extensions.Khronos.Models");
-await AnalyseExtensionDirectory(Path.Combine(inputDirectory, "extensions/2.0/Vendor"), "glTFNet.Extensions.Vendor.Models");
+await AnalyseExtensionDirectory(Path.Combine(inputDirectory, "extensions/2.0/Archived"),
+    "glTFNet.Extensions.Archived.Models");
+await AnalyseExtensionDirectory(Path.Combine(inputDirectory, "extensions/2.0/Khronos"),
+    "glTFNet.Extensions.Khronos.Models");
+await AnalyseExtensionDirectory(Path.Combine(inputDirectory, "extensions/2.0/Vendor"),
+    "glTFNet.Extensions.Vendor.Models");
 analyser.Analyse();
 
 // Generate the code
@@ -32,12 +36,12 @@ async Task GenerateModelsAndSerializerContext(string rootNamespace)
 {
     var rootPath = Path.Combine(outputDirectory, rootNamespace);
     var modelNamespace = $"{rootNamespace}.Models";
-    
+
     // Only export types found in this namespace
     var types = analyser.Types.Where(t => t.Namespace.StartsWith(modelNamespace)).ToList();
-    
+
     var codeGenerator = new SchemaCodeGenerator(rootPath, rootNamespace, converterNamespace, jsonConverterNames);
-    
+
     // Generate the model classes and enums
     await codeGenerator.WriteModelTypes(types);
 
@@ -59,12 +63,9 @@ async Task AnalyseExtensionDirectory(string directory, string ns)
         var extensionDirectoryName = Path.GetFileName(extensionDirectory);
         var extensionName = SchemaAnalyser.GetCSharpNamespace(extensionDirectoryName);
         var extensionNamespace = $"{ns}.{extensionName}";
-        
+
         var extensionSchemaDirectory = Path.Combine(extensionDirectory, "schema");
-        if (!Directory.Exists(extensionSchemaDirectory))
-        {
-            continue;
-        }
+        if (!Directory.Exists(extensionSchemaDirectory)) continue;
 
         await AnalyseSchemaDirectory(extensionSchemaDirectory, extensionNamespace);
     }

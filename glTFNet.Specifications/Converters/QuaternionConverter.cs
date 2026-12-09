@@ -3,7 +3,7 @@ using System.Numerics;
 namespace glTFNet.Specifications.Converters;
 
 /// <summary>
-/// The JSON converter for <see cref="Quaternion"/>.
+///     The JSON converter for <see cref="Quaternion" />.
 /// </summary>
 public class QuaternionConverter : VectorConverter<Quaternion>
 {
@@ -15,7 +15,7 @@ public class QuaternionConverter : VectorConverter<Quaternion>
     {
         return array[index];
     }
-    
+
     /// <inheritdoc />
     protected override void SetComponent(ref Quaternion array, int index, float value)
     {

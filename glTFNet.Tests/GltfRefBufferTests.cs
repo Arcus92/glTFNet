@@ -14,9 +14,9 @@ public class GltfRefBufferTests
         Asset = new Asset { Version = "2.0" },
         Buffers = [new Buffer { Name = "buffer #0", ByteLength = 0 }]
     };
-    
+
     private static readonly IResourceResolver ResourceResolver = new MockResourceResolver().Add([]);
-    
+
     [TestMethod]
     public async Task GltfRef_Buffer_Open()
     {
@@ -26,7 +26,7 @@ public class GltfRefBufferTests
         var bufferView = await item.Open();
         Assert.IsNotNull(bufferView);
     }
-    
+
     [TestMethod]
     public async Task GltfRef_Buffer_Open_Empty()
     {

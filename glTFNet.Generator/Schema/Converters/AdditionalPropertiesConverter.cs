@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 namespace glTFNet.Generator.Schema.Converters;
 
 /// <summary>
-/// A special converter for the AdditionalProperties parameter to handle a schema or a boolean.
+///     A special converter for the AdditionalProperties parameter to handle a schema or a boolean.
 /// </summary>
 public class AdditionalPropertiesConverter : JsonConverter<JsonSchema>
 {

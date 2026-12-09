@@ -3,7 +3,7 @@ using System.Numerics;
 namespace glTFNet.Specifications.Converters;
 
 /// <summary>
-/// The JSON converter for <see cref="Vector4"/>.
+///     The JSON converter for <see cref="Vector4" />.
 /// </summary>
 public class Vector4Converter : VectorConverter<Vector4>
 {
@@ -15,7 +15,7 @@ public class Vector4Converter : VectorConverter<Vector4>
     {
         return array[index];
     }
-    
+
     /// <inheritdoc />
     protected override void SetComponent(ref Vector4 array, int index, float value)
     {

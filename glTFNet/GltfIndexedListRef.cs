@@ -5,14 +5,15 @@ using JetBrains.Annotations;
 namespace glTFNet;
 
 /// <summary>
-/// A wrapper for a list of glTF model instances by an index list and a source list.
+///     A wrapper for a list of glTF model instances by an index list and a source list.
 /// </summary>
 /// <param name="context">The context this glTF was loaded from.</param>
 /// <param name="source">The glTF root list items.</param>
-/// <param name="indices">The list of indexes referencing items from the <paramref name="source"/> list.</param>
+/// <param name="indices">The list of indexes referencing items from the <paramref name="source" /> list.</param>
 /// <typeparam name="T">The glTF model type.</typeparam>
 [PublicAPI]
-public readonly struct GltfIndexedListRef<T>(IGltfContext context, IList<T> source, IList<int> indices) : IReadOnlyList<GltfRef<T>>
+public readonly struct GltfIndexedListRef<T>(IGltfContext context, IList<T> source, IList<int> indices)
+    : IReadOnlyList<GltfRef<T>>
 {
     /// <inheritdoc />
     public IEnumerator<GltfRef<T>> GetEnumerator()
@@ -45,7 +46,7 @@ public readonly struct GltfIndexedListRef<T>(IGltfContext context, IList<T> sour
     }
 
     /// <summary>
-    /// Gets an empty list reference.
+    ///     Gets an empty list reference.
     /// </summary>
-    public static GltfIndexedListRef<T> Empty { get; } =  new(null!, [], []);
+    public static GltfIndexedListRef<T> Empty { get; } = new(null!, [], []);
 }

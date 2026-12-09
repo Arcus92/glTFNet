@@ -19,11 +19,11 @@
     </PropertyGroup>
 
     <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
-      <DocumentationFile>bin\Debug\net10.0\glTFNet.Specifications.xml</DocumentationFile>
+        <DocumentationFile>bin\Debug\net10.0\glTFNet.Specifications.xml</DocumentationFile>
     </PropertyGroup>
 
     <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
-      <DocumentationFile>bin\Release\net10.0\glTFNet.Specifications.xml</DocumentationFile>
+        <DocumentationFile>bin\Release\net10.0\glTFNet.Specifications.xml</DocumentationFile>
     </PropertyGroup>
 
     <ItemGroup>
@@ -38,7 +38,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Models\" />
+        <Folder Include="Models\"/>
     </ItemGroup>
-    
+
 </Project>

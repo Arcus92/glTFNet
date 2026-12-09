@@ -15,7 +15,7 @@ public class GltfLoaderIntegrationTests
         var image = gltf.Images()[0];
         await using var stream = await image.Open();
         Assert.AreEqual(3158729, stream.Length);
-        
+
         // Verify access to the first mesh data
         var mesh = gltf.Meshes()[0];
         var meshPrimitive = mesh.Primitives()[0];
@@ -24,7 +24,7 @@ public class GltfLoaderIntegrationTests
         Assert.HasCount(2046, indices);
         Assert.IsInstanceOfType<ushort[]>(indices);
     }
-    
+
     [TestMethod]
     public async Task GltfLoader_LoadGlb()
     {
@@ -35,7 +35,7 @@ public class GltfLoaderIntegrationTests
         var image = gltf.Images()[0];
         await using var stream = await image.Open();
         Assert.AreEqual(3158729, stream.Length);
-        
+
         // Verify access to the first mesh data
         var mesh = gltf.Meshes()[0];
         var meshPrimitive = mesh.Primitives()[0];

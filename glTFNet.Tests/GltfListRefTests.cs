@@ -8,33 +8,33 @@ public class GltfListRefTests
 {
     private static readonly string[] Values = ["item #0", "item #1", "item #2", "item #3"];
     private static readonly IGltfContext Context = null!;
-    
+
     [TestMethod]
     public void GltfListRef_Count()
     {
         var list = new GltfListRef<string>(Context, Values);
-        
+
         Assert.AreEqual(4, list.Count);
     }
-    
+
     [TestMethod]
     public void GltfListRef_Indices()
     {
         var list = new GltfListRef<string>(Context, Values);
-        
+
         Assert.AreEqual(0, list[0].Index);
         Assert.AreEqual(1, list[1].Index);
     }
-    
+
     [TestMethod]
     public void GltfListRef_Index()
     {
         var list = new GltfListRef<string>(Context, Values);
-        
+
         Assert.AreEqual("item #0", list[0].Data);
         Assert.AreEqual("item #1", list[1].Data);
     }
-    
+
     [TestMethod]
     public void GltfListRef_Enumerator()
     {
@@ -51,7 +51,7 @@ public class GltfListRefTests
         Assert.AreEqual("item #3", enumerator.Current.Data);
         Assert.IsFalse(enumerator.MoveNext());
     }
-    
+
     [TestMethod]
     public void GltfListRef_Enumerator_Interface()
     {

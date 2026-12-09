@@ -10,7 +10,7 @@ public class GltfRefPbdMetallicRoughnessTests
     private static readonly Gltf Model = new()
     {
         Asset = new Asset { Version = "2.0" },
-        Materials = 
+        Materials =
         [
             new Material
             {
@@ -18,7 +18,7 @@ public class GltfRefPbdMetallicRoughnessTests
                 PbrMetallicRoughness = new MaterialPbrMetallicRoughness
                 {
                     BaseColorTexture = new MaterialTextureInfo { Index = 0 },
-                    MetallicRoughnessTexture = new MaterialTextureInfo { Index = 0 },
+                    MetallicRoughnessTexture = new MaterialTextureInfo { Index = 0 }
                 }
             },
             new Material
@@ -27,10 +27,10 @@ public class GltfRefPbdMetallicRoughnessTests
                 PbrMetallicRoughness = new MaterialPbrMetallicRoughness()
             }
         ],
-        Textures = [ new Texture { Name = "texture #0" } ]
+        Textures = [new Texture { Name = "texture #0" }]
     };
-    
-    
+
+
     [TestMethod]
     public void GltfRef_PbrMetallicRoughness_BaseColorTexture()
     {
@@ -40,7 +40,7 @@ public class GltfRefPbdMetallicRoughnessTests
         var baseColorTexture = item.BaseColorTexture();
         Assert.IsTrue(baseColorTexture.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_PbrMetallicRoughness_BaseColorTexture_Empty()
     {
@@ -50,7 +50,7 @@ public class GltfRefPbdMetallicRoughnessTests
         var baseColorTexture = item.BaseColorTexture();
         Assert.IsFalse(baseColorTexture.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_PbrMetallicRoughness_HasBaseColorTexture()
     {
@@ -60,7 +60,7 @@ public class GltfRefPbdMetallicRoughnessTests
         Assert.IsTrue(item.HasBaseColorTexture(out var baseColorTexture));
         Assert.IsNotNull(baseColorTexture.Data);
     }
-    
+
     [TestMethod]
     public void GltfRef_PbrMetallicRoughness_HasBaseColorTexture_Empty()
     {
@@ -70,7 +70,7 @@ public class GltfRefPbdMetallicRoughnessTests
         Assert.IsFalse(item.HasBaseColorTexture(out var baseColorTexture));
         Assert.IsNull(baseColorTexture.Data);
     }
-    
+
     [TestMethod]
     public void GltfRef_PbrMetallicRoughness_MetallicRoughnessTexture()
     {
@@ -80,7 +80,7 @@ public class GltfRefPbdMetallicRoughnessTests
         var metallicRoughnessTexture = item.MetallicRoughnessTexture();
         Assert.IsTrue(metallicRoughnessTexture.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_PbrMetallicRoughness_MetallicRoughnessTexture_Empty()
     {
@@ -90,7 +90,7 @@ public class GltfRefPbdMetallicRoughnessTests
         var metallicRoughnessTexture = item.MetallicRoughnessTexture();
         Assert.IsFalse(metallicRoughnessTexture.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_PbrMetallicRoughness_HasMetallicRoughnessTexture()
     {
@@ -100,7 +100,7 @@ public class GltfRefPbdMetallicRoughnessTests
         Assert.IsTrue(item.HasMetallicRoughnessTexture(out var metallicRoughnessTexture));
         Assert.IsNotNull(metallicRoughnessTexture.Data);
     }
-    
+
     [TestMethod]
     public void GltfRef_PbrMetallicRoughness_HasMetallicRoughnessTexture_Empty()
     {

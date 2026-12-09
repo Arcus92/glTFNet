@@ -12,19 +12,51 @@ public class GltfRefAccessorTests
     private static readonly Gltf Model = new()
     {
         Asset = new Asset { Version = "2.0" },
-        Accessors = 
+        Accessors =
         [
-            new Accessor { Name = "accessor #0", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Uint8OrUnorm8, Count = 1, BufferView = 0 },
-            new Accessor { Name = "accessor #1", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Uint8OrUnorm8, Count = 0 },
+            new Accessor
+            {
+                Name = "accessor #0", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Uint8OrUnorm8,
+                Count = 1, BufferView = 0
+            },
+            new Accessor
+            {
+                Name = "accessor #1", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Uint8OrUnorm8,
+                Count = 0
+            },
             // Buffer views
-            new Accessor { Name = "accessor #2", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Uint8OrUnorm8, Count = 1, BufferView = 0 },
-            new Accessor { Name = "accessor #3", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Sint8OrSnorm8, Count = 1, BufferView = 1 },
-            new Accessor { Name = "accessor #4", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Uint16OrUnorm16, Count = 1, BufferView = 2 },
-            new Accessor { Name = "accessor #5", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Sint16OrSnorm16, Count = 1, BufferView = 3 },
-            new Accessor { Name = "accessor #6", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Uint32, Count = 1, BufferView = 4 },
-            new Accessor { Name = "accessor #7", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Float32, Count = 1, BufferView = 5 }
+            new Accessor
+            {
+                Name = "accessor #2", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Uint8OrUnorm8,
+                Count = 1, BufferView = 0
+            },
+            new Accessor
+            {
+                Name = "accessor #3", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Sint8OrSnorm8,
+                Count = 1, BufferView = 1
+            },
+            new Accessor
+            {
+                Name = "accessor #4", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Uint16OrUnorm16,
+                Count = 1, BufferView = 2
+            },
+            new Accessor
+            {
+                Name = "accessor #5", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Sint16OrSnorm16,
+                Count = 1, BufferView = 3
+            },
+            new Accessor
+            {
+                Name = "accessor #6", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Uint32,
+                Count = 1, BufferView = 4
+            },
+            new Accessor
+            {
+                Name = "accessor #7", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Float32,
+                Count = 1, BufferView = 5
+            }
         ],
-        BufferViews = 
+        BufferViews =
         [
             new BufferView { Name = "bufferView #0", Buffer = 0, ByteLength = 1, ByteOffset = 0 },
             new BufferView { Name = "bufferView #1", Buffer = 0, ByteLength = 1, ByteOffset = 1 },
@@ -63,7 +95,7 @@ public class GltfRefAccessorTests
         Assert.AreEqual(0, bufferView!.Value.Index);
         Assert.AreEqual("bufferView #0", bufferView.Value.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Accessor_BufferView_Empty()
     {
@@ -73,7 +105,7 @@ public class GltfRefAccessorTests
         var bufferView = item.BufferView();
         Assert.IsFalse(bufferView.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_Accessor_HasBufferView()
     {
@@ -84,7 +116,7 @@ public class GltfRefAccessorTests
         Assert.AreEqual(0, bufferView.Index);
         Assert.AreEqual("bufferView #0", bufferView.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Accessor_HasBufferView_Empty()
     {
@@ -107,7 +139,7 @@ public class GltfRefAccessorTests
         var dataArray = (byte[])data;
         Assert.AreEqual(1, dataArray[0]);
     }
-    
+
     [TestMethod]
     public async Task GltfRef_Accessor_Read_Empty()
     {
@@ -116,7 +148,7 @@ public class GltfRefAccessorTests
         var data = await item.Read();
         Assert.IsNull(data);
     }
-    
+
     [TestMethod]
     public async Task GltfRef_Accessor_Read_UnsignedByte()
     {
@@ -127,7 +159,7 @@ public class GltfRefAccessorTests
         Assert.HasCount(1, data);
         Assert.AreEqual(1, data[0]);
     }
-    
+
     [TestMethod]
     public async Task GltfRef_Accessor_Read_Byte()
     {
@@ -138,7 +170,7 @@ public class GltfRefAccessorTests
         Assert.HasCount(1, data);
         Assert.AreEqual(1, data[0]);
     }
-    
+
     [TestMethod]
     public async Task GltfRef_Accessor_Read_UnsingedShort()
     {
@@ -149,7 +181,7 @@ public class GltfRefAccessorTests
         Assert.HasCount(1, data);
         Assert.AreEqual(1, data[0]);
     }
-    
+
     [TestMethod]
     public async Task GltfRef_Accessor_Read_Short()
     {
@@ -160,7 +192,7 @@ public class GltfRefAccessorTests
         Assert.HasCount(1, data);
         Assert.AreEqual(1, data[0]);
     }
-    
+
     [TestMethod]
     public async Task GltfRef_Accessor_Read_UnsingedInt()
     {
@@ -171,7 +203,7 @@ public class GltfRefAccessorTests
         Assert.HasCount(1, data);
         Assert.AreEqual(1, (int)data[0]);
     }
-    
+
     [TestMethod]
     public async Task GltfRef_Accessor_Read_Float()
     {
@@ -182,7 +214,7 @@ public class GltfRefAccessorTests
         Assert.HasCount(1, data);
         Assert.AreEqual(1f, data[0]);
     }
-    
+
     [TestMethod]
     public async Task GltfRef_Accessor_Read_Type_Empty()
     {

@@ -39,8 +39,8 @@ foreach (var node in scene.Nodes())
 }
 ```
 
-External resources in glTF _(like textures or mesh data)_ are linked via an _URI_. A `FileResolver` for the parent 
-directory is automatically added as `IResourceResolver`, if the `GltfFile` is loaded by from a filename. 
+External resources in glTF _(like textures or mesh data)_ are linked via an _URI_. A `FileResolver` for the parent
+directory is automatically added as `IResourceResolver`, if the `GltfFile` is loaded by from a filename.
 Custom resolvers can implement the `IResourceResolver` interface and overwrite the `GltfFile.ResourceResolver` property:
 
 ```csharp
@@ -50,7 +50,7 @@ file.ResourceResolver = new MyCustomResourceResolver();
 
 ### Extensions
 
-The glTF extension can be used by importing the additional extension packages: `glTFNet.Extensions.Khronos`, 
+The glTF extension can be used by importing the additional extension packages: `glTFNet.Extensions.Khronos`,
 `glTFNet.Extensions.Vendor` or `glTFNet.Extensions.Archived`.
 
 Make sure to register the extension in the `GltfFile` before using them:

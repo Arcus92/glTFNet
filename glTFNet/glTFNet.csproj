@@ -20,26 +20,26 @@
     </PropertyGroup>
 
     <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
-      <DocumentationFile>bin\Debug\net10.0\glTFNet.xml</DocumentationFile>
+        <DocumentationFile>bin\Debug\net10.0\glTFNet.xml</DocumentationFile>
     </PropertyGroup>
 
     <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
-      <DocumentationFile>bin\Release\net10.0\glTFNet.xml</DocumentationFile>
+        <DocumentationFile>bin\Release\net10.0\glTFNet.xml</DocumentationFile>
     </PropertyGroup>
 
     <ItemGroup>
         <None Include="..\README.md" Pack="true" PackagePath="\"/>
         <None Include="..\LICENSE" Pack="true" PackagePath="\"/>
     </ItemGroup>
-    
+
     <ItemGroup>
-      <ProjectReference Include="..\glTFNet.Specifications\glTFNet.Specifications.csproj" />
+        <ProjectReference Include="..\glTFNet.Specifications\glTFNet.Specifications.csproj"/>
     </ItemGroup>
-    
+
     <ItemGroup>
-      <PackageReference Include="JetBrains.Annotations" Version="2025.2.4">
-          <PrivateAssets>all</PrivateAssets>
-      </PackageReference>
+        <PackageReference Include="JetBrains.Annotations" Version="2025.2.4">
+            <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
     </ItemGroup>
 
 </Project>

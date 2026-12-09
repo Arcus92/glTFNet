@@ -6,7 +6,7 @@ namespace glTFNet.Tests.Helper;
 internal static class TestExtensions
 {
     /// <summary>
-    /// Creates a mocked <see cref="GltfRef{T}"/> from the given glTF model.
+    ///     Creates a mocked <see cref="GltfRef{T}" /> from the given glTF model.
     /// </summary>
     /// <param name="model">The glTF model.</param>
     /// <param name="resourceResolver">An optional resource resolver.</param>

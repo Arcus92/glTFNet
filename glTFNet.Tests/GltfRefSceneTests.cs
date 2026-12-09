@@ -10,12 +10,12 @@ public class GltfRefSceneTests
     private static readonly Gltf Model = new()
     {
         Asset = new Asset { Version = "2.0" },
-        Scenes = 
+        Scenes =
         [
             new Scene { Name = "node #0", Nodes = [0] },
-            new Scene { Name = "node #1" } 
+            new Scene { Name = "node #1" }
         ],
-        Nodes = [ new Node { Name = "node #0" } ]
+        Nodes = [new Node { Name = "node #0" }]
     };
 
     [TestMethod]
@@ -29,7 +29,7 @@ public class GltfRefSceneTests
         Assert.AreEqual(0, children[0].Index);
         Assert.AreEqual("node #0", children[0].Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_Scene_Nodes_Empty()
     {

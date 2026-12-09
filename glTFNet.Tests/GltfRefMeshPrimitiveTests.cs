@@ -18,24 +18,31 @@ public class GltfRefMeshPrimitiveTests
                 [
                     new MeshPrimitive
                     {
-                        Attributes = new Dictionary<string, int>()
+                        Attributes = new Dictionary<string, int>
                         {
-                            { "POSITION", 0 },
+                            { "POSITION", 0 }
                         },
                         Indices = 0,
                         Material = 0
                     },
                     new MeshPrimitive
                     {
-                        Attributes = new Dictionary<string, int>(),
+                        Attributes = new Dictionary<string, int>()
                     }
                 ]
-            },
+            }
         ],
         Materials = [new Material { Name = "material #0" }],
-        Accessors = [new Accessor { Name = "accessor #0", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Sint16OrSnorm16, Count = 0 }]
+        Accessors =
+        [
+            new Accessor
+            {
+                Name = "accessor #0", Type = AccessorType.Scalar, ComponentType = AccessorComponentType.Sint16OrSnorm16,
+                Count = 0
+            }
+        ]
     };
-    
+
     // Example glTF model with missing accessor array
     private static readonly Gltf Empty = new()
     {
@@ -48,15 +55,15 @@ public class GltfRefMeshPrimitiveTests
                 [
                     new MeshPrimitive
                     {
-                        Attributes = new Dictionary<string, int>()
+                        Attributes = new Dictionary<string, int>
                         {
-                            { "POSITION", 0 },
+                            { "POSITION", 0 }
                         },
                         Indices = 0
                     }
                 ]
-            },
-        ],
+            }
+        ]
     };
 
     [TestMethod]
@@ -70,7 +77,7 @@ public class GltfRefMeshPrimitiveTests
         Assert.AreEqual(0, indices!.Value.Index);
         Assert.AreEqual("accessor #0", indices.Value.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_MeshPrimitive_Indices_Empty()
     {
@@ -80,7 +87,7 @@ public class GltfRefMeshPrimitiveTests
         var indices = item.Indices();
         Assert.IsFalse(indices.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_MeshPrimitive_HasIndices()
     {
@@ -91,7 +98,7 @@ public class GltfRefMeshPrimitiveTests
         Assert.AreEqual(0, indices.Index);
         Assert.AreEqual("accessor #0", indices.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_MeshPrimitive_HasIndices_Empty()
     {
@@ -101,7 +108,7 @@ public class GltfRefMeshPrimitiveTests
         Assert.IsFalse(item.HasIndices(out var indices));
         Assert.IsNull(indices.Data);
     }
-    
+
     [TestMethod]
     public void GltfRef_MeshPrimitive_Material()
     {
@@ -113,7 +120,7 @@ public class GltfRefMeshPrimitiveTests
         Assert.AreEqual(0, material!.Value.Index);
         Assert.AreEqual("material #0", material.Value.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_MeshPrimitive_Material_Empty()
     {
@@ -123,7 +130,7 @@ public class GltfRefMeshPrimitiveTests
         var material = item.Material();
         Assert.IsFalse(material.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_MeshPrimitive_HasMaterial()
     {
@@ -134,7 +141,7 @@ public class GltfRefMeshPrimitiveTests
         Assert.AreEqual(0, material.Index);
         Assert.AreEqual("material #0", material.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_MeshPrimitive_HasMaterial_Empty()
     {
@@ -144,7 +151,7 @@ public class GltfRefMeshPrimitiveTests
         Assert.IsFalse(item.HasMaterial(out var material));
         Assert.IsNull(material.Data);
     }
-    
+
     [TestMethod]
     public void GltfRef_MeshPrimitive_Attributes()
     {
@@ -155,7 +162,7 @@ public class GltfRefMeshPrimitiveTests
         Assert.AreEqual(1, attributes.Count);
         Assert.IsTrue(attributes.ContainsKey("POSITION"));
     }
-    
+
     [TestMethod]
     public void GltfRef_MeshPrimitive_Attributes_Invalid()
     {
@@ -165,7 +172,7 @@ public class GltfRefMeshPrimitiveTests
         var attributes = item.Attributes();
         Assert.AreEqual(0, attributes.Count);
     }
-    
+
     [TestMethod]
     public void GltfRef_MeshPrimitive_HasAttributes()
     {
@@ -176,7 +183,7 @@ public class GltfRefMeshPrimitiveTests
         Assert.AreEqual(0, attribute.Index);
         Assert.AreEqual("accessor #0", attribute.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_MeshPrimitive_HasAttributes_Invalid()
     {

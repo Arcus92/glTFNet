@@ -12,23 +12,23 @@ public class GltfRefBufferViewTests
     private static readonly Gltf Model = new()
     {
         Asset = new Asset { Version = "2.0" },
-        BufferViews = 
+        BufferViews =
         [
             new BufferView { Name = "bufferView #0", Buffer = 0, ByteLength = 0 }
         ],
         Buffers = [new Buffer { Name = "buffer #0", ByteLength = 0 }]
     };
-    
+
     // Example glTF model with missing buffer array
     private static readonly Gltf Empty = new()
     {
         Asset = new Asset { Version = "2.0" },
-        BufferViews = 
+        BufferViews =
         [
             new BufferView { Name = "bufferView #0", Buffer = 0, ByteLength = 0 }
         ]
     };
-    
+
     private static readonly IResourceResolver ResourceResolver = new MockResourceResolver().Add([]);
 
     [TestMethod]
@@ -42,7 +42,7 @@ public class GltfRefBufferViewTests
         Assert.AreEqual(0, buffer!.Value.Index);
         Assert.AreEqual("buffer #0", buffer.Value.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_BufferView_Buffer_Empty()
     {
@@ -52,7 +52,7 @@ public class GltfRefBufferViewTests
         var buffer = item.Buffer();
         Assert.IsFalse(buffer.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_BufferView_HasBuffer()
     {
@@ -63,7 +63,7 @@ public class GltfRefBufferViewTests
         Assert.AreEqual(0, buffer.Index);
         Assert.AreEqual("buffer #0", buffer.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_BufferView_HasBuffer_Empty()
     {
@@ -73,7 +73,7 @@ public class GltfRefBufferViewTests
         Assert.IsFalse(item.HasBuffer(out var buffer));
         Assert.IsNull(buffer.Data);
     }
-    
+
     [TestMethod]
     public async Task GltfRef_BufferView_Open()
     {
@@ -83,7 +83,7 @@ public class GltfRefBufferViewTests
         var bufferView = await item.Open();
         Assert.IsNotNull(bufferView);
     }
-    
+
     [TestMethod]
     public async Task GltfRef_BufferView_Open_Empty()
     {

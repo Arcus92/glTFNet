@@ -30,13 +30,13 @@ public class GltfRefTests
             }
         ],
         Animations = [new Animation { Name = "animation #0", Channels = [], Samplers = [] }],
-        Skins = [new Skin { Name = "skin #0", Joints = [] }],
+        Skins = [new Skin { Name = "skin #0", Joints = [] }]
     };
 
     // Empty glTF model
     private static readonly Gltf Empty = new()
     {
-        Asset = new Asset { Version = "2.0" },
+        Asset = new Asset { Version = "2.0" }
     };
 
     [TestMethod]
@@ -49,7 +49,7 @@ public class GltfRefTests
         Assert.IsTrue(result);
         Assert.AreEqual("scene #0", scene.Data.Name);
     }
-    
+
     [TestMethod]
     public void GltfRef_TryGetValue_False()
     {
@@ -60,7 +60,7 @@ public class GltfRefTests
         Assert.IsFalse(result);
         Assert.IsNull(scene.Data);
     }
-    
+
     [TestMethod]
     public void GltfRef_ImplicitCast()
     {
@@ -102,12 +102,12 @@ public class GltfRefTests
         var item = gltf.Scene();
         Assert.IsFalse(item.HasValue);
     }
-    
+
     [TestMethod]
     public void GltfRef_Gltf_HasScene()
     {
         var gltf = Model.MockRef();
-        
+
         Assert.IsTrue(gltf.HasScene(out var item));
         Assert.AreEqual(0, item.Index);
         Assert.AreEqual("scene #0", item.Data.Name);
@@ -117,7 +117,7 @@ public class GltfRefTests
     public void GltfRef_Gltf_HasScene_Empty()
     {
         var gltf = Empty.MockRef();
-        
+
         Assert.IsFalse(gltf.HasScene(out var item));
         Assert.IsNull(item.Data);
     }
@@ -221,7 +221,7 @@ public class GltfRefTests
         var items = gltf.Textures();
         Assert.AreEqual(0, items.Count);
     }
-    
+
     [TestMethod]
     public void GltfRef_Gltf_Images()
     {
@@ -341,7 +341,7 @@ public class GltfRefTests
         var items = gltf.Accessors();
         Assert.AreEqual(0, items.Count);
     }
-    
+
     [TestMethod]
     public void GltfRef_Gltf_Animations()
     {
@@ -361,7 +361,7 @@ public class GltfRefTests
         var items = gltf.Animations();
         Assert.AreEqual(0, items.Count);
     }
-    
+
     [TestMethod]
     public void GltfRef_Gltf_Skins()
     {

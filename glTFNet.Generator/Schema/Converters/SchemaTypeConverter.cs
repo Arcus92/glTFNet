@@ -4,12 +4,13 @@ using System.Text.Json.Serialization;
 namespace glTFNet.Generator.Schema.Converters;
 
 /// <summary>
-/// A special converter for JSON schemas that support arrays.
+///     A special converter for JSON schemas that support arrays.
 /// </summary>
 public class SchemaTypeConverter : JsonConverter<JsonSchemaTypeList>
 {
     /// <inheritdoc />
-    public override JsonSchemaTypeList Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override JsonSchemaTypeList Read(ref Utf8JsonReader reader, Type typeToConvert,
+        JsonSerializerOptions options)
     {
         switch (reader.TokenType)
         {
@@ -31,12 +32,9 @@ public class SchemaTypeConverter : JsonConverter<JsonSchemaTypeList>
             writer.WriteStringValue(value.Types[0]);
             return;
         }
-        
+
         writer.WriteStartArray();
-        foreach (var type in value.Types)
-        {
-            writer.WriteStringValue(type);
-        }
+        foreach (var type in value.Types) writer.WriteStringValue(type);
         writer.WriteEndArray();
     }
 }

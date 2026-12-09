@@ -21,7 +21,7 @@ public class GltfRefMeshTests
                         Attributes = new Dictionary<string, int>()
                     }
                 ]
-            },
+            }
         ]
     };
 
