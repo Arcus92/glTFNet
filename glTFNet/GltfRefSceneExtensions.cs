@@ -19,6 +19,6 @@ public static class GltfRefSceneExtensions
         var root = instance.Context.Parent<Gltf>();
         if (instance.Data.Nodes is null || root.Nodes is null) return GltfIndexedListRef<Node>.Empty;
 
-        return instance.RefIndexedList(root.Nodes, instance.Data.Nodes);
+        return instance.Context.RefIndexedList(root.Nodes, instance.Data.Nodes);
     }
 }

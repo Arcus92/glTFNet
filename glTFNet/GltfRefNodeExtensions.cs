@@ -19,7 +19,7 @@ public static class GltfRefNodeExtensions
         var root = instance.Context.Parent<Gltf>();
         if (instance.Data.Children is null || root.Nodes is null) return GltfIndexedListRef<Node>.Empty;
 
-        return instance.RefIndexedList(root.Nodes, instance.Data.Children);
+        return instance.Context.RefIndexedList(root.Nodes, instance.Data.Children);
     }
 
     /// <summary>
@@ -32,7 +32,7 @@ public static class GltfRefNodeExtensions
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.Mesh.HasValue || root.Meshes is null) return null;
 
-        return instance.Ref(root.Meshes, instance.Data.Mesh.Value);
+        return instance.Context.Ref(root.Meshes, instance.Data.Mesh.Value);
     }
 
     /// <summary>
@@ -56,7 +56,7 @@ public static class GltfRefNodeExtensions
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.Camera.HasValue || root.Cameras is null) return null;
 
-        return instance.Ref(root.Cameras, instance.Data.Camera.Value);
+        return instance.Context.Ref(root.Cameras, instance.Data.Camera.Value);
     }
 
     /// <summary>

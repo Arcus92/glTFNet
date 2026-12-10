@@ -18,7 +18,7 @@ public static class GltfRefMaterialExtensions
     {
         if (instance.Data.PbrMetallicRoughness is null) return null;
 
-        return instance.Ref(instance.Data.PbrMetallicRoughness);
+        return instance.Context.Ref(instance.Data.PbrMetallicRoughness);
     }
 
     /// <summary>
@@ -42,7 +42,7 @@ public static class GltfRefMaterialExtensions
     {
         if (instance.Data.NormalTexture is null) return null;
 
-        return instance.Ref(instance.Data.NormalTexture);
+        return instance.Context.Ref(instance.Data.NormalTexture);
     }
 
     /// <summary>
@@ -65,7 +65,7 @@ public static class GltfRefMaterialExtensions
     {
         if (instance.Data.OcclusionTexture is null) return null;
 
-        return instance.Ref(instance.Data.OcclusionTexture);
+        return instance.Context.Ref(instance.Data.OcclusionTexture);
     }
 
     /// <summary>
@@ -89,7 +89,7 @@ public static class GltfRefMaterialExtensions
     {
         if (instance.Data.EmissiveTexture is null) return null;
 
-        return instance.Ref(instance.Data.EmissiveTexture);
+        return instance.Context.Ref(instance.Data.EmissiveTexture);
     }
 
     /// <summary>

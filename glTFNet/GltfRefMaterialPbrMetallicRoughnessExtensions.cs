@@ -18,7 +18,7 @@ public static class GltfRefMaterialPbrMetallicRoughnessExtensions
     {
         if (instance.Data.BaseColorTexture is null) return null;
 
-        return instance.Ref(instance.Data.BaseColorTexture);
+        return instance.Context.Ref(instance.Data.BaseColorTexture);
     }
 
     /// <summary>
@@ -43,7 +43,7 @@ public static class GltfRefMaterialPbrMetallicRoughnessExtensions
     {
         if (instance.Data.MetallicRoughnessTexture is null) return null;
 
-        return instance.Ref(instance.Data.MetallicRoughnessTexture);
+        return instance.Context.Ref(instance.Data.MetallicRoughnessTexture);
     }
 
     /// <summary>

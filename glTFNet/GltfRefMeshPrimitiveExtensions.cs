@@ -19,7 +19,7 @@ public static class GltfRefMeshPrimitiveExtensions
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.Indices.HasValue || root.Accessors is null) return null;
 
-        return instance.Ref(root.Accessors, instance.Data.Indices.Value);
+        return instance.Context.Ref(root.Accessors, instance.Data.Indices.Value);
     }
 
     /// <summary>
@@ -42,7 +42,7 @@ public static class GltfRefMeshPrimitiveExtensions
         var root = instance.Context.Parent<Gltf>();
         if (root.Accessors is null) return GltfIndexedDictionaryRef<string, Accessor>.Empty;
 
-        return instance.RefIndexedDictionary(root.Accessors, instance.Data.Attributes);
+        return instance.Context.RefIndexedDictionary(root.Accessors, instance.Data.Attributes);
     }
 
     /// <summary>
@@ -68,7 +68,7 @@ public static class GltfRefMeshPrimitiveExtensions
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.Material.HasValue || root.Materials is null) return null;
 
-        return instance.Ref(root.Materials, instance.Data.Material.Value);
+        return instance.Context.Ref(root.Materials, instance.Data.Material.Value);
     }
 
     /// <summary>

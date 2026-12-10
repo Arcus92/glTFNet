@@ -16,7 +16,7 @@ public static class GltfRefGltfExtensions
     /// <param name="instance">The glTF reference.</param>
     public static GltfRef<Asset>? Asset(this GltfRef<Gltf> instance)
     {
-        return instance.Ref(instance.Data.Asset);
+        return instance.Context.Ref(instance.Data.Asset);
     }
 
     /// <summary>
@@ -29,7 +29,7 @@ public static class GltfRefGltfExtensions
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.Scene.HasValue || root.Scenes is null) return null;
 
-        return instance.Ref(root.Scenes, instance.Data.Scene.Value);
+        return instance.Context.Ref(root.Scenes, instance.Data.Scene.Value);
     }
 
     /// <summary>
@@ -50,7 +50,7 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<Scene> Scenes(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.Scenes is null ? GltfListRef<Scene>.Empty : instance.RefList(root.Scenes);
+        return root.Scenes is null ? GltfListRef<Scene>.Empty : instance.Context.RefList(root.Scenes);
     }
 
     /// <summary>
@@ -60,7 +60,7 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<Node> Nodes(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.Nodes is null ? GltfListRef<Node>.Empty : instance.RefList(root.Nodes);
+        return root.Nodes is null ? GltfListRef<Node>.Empty : instance.Context.RefList(root.Nodes);
     }
 
     /// <summary>
@@ -70,7 +70,7 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<Camera> Cameras(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.Cameras is null ? GltfListRef<Camera>.Empty : instance.RefList(root.Cameras);
+        return root.Cameras is null ? GltfListRef<Camera>.Empty : instance.Context.RefList(root.Cameras);
     }
 
     /// <summary>
@@ -80,7 +80,7 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<Material> Materials(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.Materials is null ? GltfListRef<Material>.Empty : instance.RefList(root.Materials);
+        return root.Materials is null ? GltfListRef<Material>.Empty : instance.Context.RefList(root.Materials);
     }
 
     /// <summary>
@@ -90,7 +90,7 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<Texture> Textures(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.Textures is null ? GltfListRef<Texture>.Empty : instance.RefList(root.Textures);
+        return root.Textures is null ? GltfListRef<Texture>.Empty : instance.Context.RefList(root.Textures);
     }
 
     /// <summary>
@@ -100,7 +100,7 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<Sampler> Samplers(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.Samplers is null ? GltfListRef<Sampler>.Empty : instance.RefList(root.Samplers);
+        return root.Samplers is null ? GltfListRef<Sampler>.Empty : instance.Context.RefList(root.Samplers);
     }
 
     /// <summary>
@@ -110,7 +110,7 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<Image> Images(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.Images is null ? GltfListRef<Image>.Empty : instance.RefList(root.Images);
+        return root.Images is null ? GltfListRef<Image>.Empty : instance.Context.RefList(root.Images);
     }
 
     /// <summary>
@@ -120,7 +120,7 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<Buffer> Buffers(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.Buffers is null ? GltfListRef<Buffer>.Empty : instance.RefList(root.Buffers);
+        return root.Buffers is null ? GltfListRef<Buffer>.Empty : instance.Context.RefList(root.Buffers);
     }
 
     /// <summary>
@@ -130,7 +130,7 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<BufferView> BufferViews(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.BufferViews is null ? GltfListRef<BufferView>.Empty : instance.RefList(root.BufferViews);
+        return root.BufferViews is null ? GltfListRef<BufferView>.Empty : instance.Context.RefList(root.BufferViews);
     }
 
     /// <summary>
@@ -140,7 +140,7 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<Accessor> Accessors(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.Accessors is null ? GltfListRef<Accessor>.Empty : instance.RefList(root.Accessors);
+        return root.Accessors is null ? GltfListRef<Accessor>.Empty : instance.Context.RefList(root.Accessors);
     }
 
     /// <summary>
@@ -150,7 +150,7 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<Mesh> Meshes(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.Meshes is null ? GltfListRef<Mesh>.Empty : instance.RefList(root.Meshes);
+        return root.Meshes is null ? GltfListRef<Mesh>.Empty : instance.Context.RefList(root.Meshes);
     }
 
     /// <summary>
@@ -160,7 +160,7 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<Skin> Skins(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.Skins is null ? GltfListRef<Skin>.Empty : instance.RefList(root.Skins);
+        return root.Skins is null ? GltfListRef<Skin>.Empty : instance.Context.RefList(root.Skins);
     }
 
     /// <summary>
@@ -170,6 +170,6 @@ public static class GltfRefGltfExtensions
     public static GltfListRef<Animation> Animations(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
-        return root.Animations is null ? GltfListRef<Animation>.Empty : instance.RefList(root.Animations);
+        return root.Animations is null ? GltfListRef<Animation>.Empty : instance.Context.RefList(root.Animations);
     }
 }

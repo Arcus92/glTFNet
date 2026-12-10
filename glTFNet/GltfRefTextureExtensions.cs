@@ -19,7 +19,7 @@ public static class GltfRefTextureExtensions
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.Source.HasValue || root.Images is null) return null;
 
-        return instance.Ref(root.Images, instance.Data.Source.Value);
+        return instance.Context.Ref(root.Images, instance.Data.Source.Value);
     }
 
     /// <summary>
@@ -43,7 +43,7 @@ public static class GltfRefTextureExtensions
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.Sampler.HasValue || root.Samplers is null) return null;
 
-        return instance.Ref(root.Samplers, instance.Data.Sampler.Value);
+        return instance.Context.Ref(root.Samplers, instance.Data.Sampler.Value);
     }
 
     /// <summary>

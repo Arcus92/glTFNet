@@ -21,7 +21,7 @@ public static class GltfRefBufferViewExtensions
         var root = instance.Context.Parent<Gltf>();
         if (root.Buffers is null) return null;
 
-        return instance.Ref(root.Buffers, instance.Data.Buffer);
+        return instance.Context.Ref(root.Buffers, instance.Data.Buffer);
     }
 
     /// <summary>

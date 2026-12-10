@@ -19,7 +19,7 @@ public static class GltfRefMaterialTextureInfoExtensions
         var root = instance.Context.Parent<Gltf>();
         if (root.Textures is null) return null;
 
-        return instance.Ref(root.Textures, instance.Data.Index);
+        return instance.Context.Ref(root.Textures, instance.Data.Index);
     }
 
     /// <summary>

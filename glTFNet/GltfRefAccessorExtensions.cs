@@ -19,7 +19,7 @@ public static class GltfRefAccessorExtensions
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.BufferView.HasValue || root.BufferViews is null) return null;
 
-        return instance.Ref(root.BufferViews, instance.Data.BufferView.Value);
+        return instance.Context.Ref(root.BufferViews, instance.Data.BufferView.Value);
     }
 
     /// <summary>
