@@ -41,7 +41,7 @@ public static class GltfRefNodeExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the mesh if found.</param>
     /// <returns>Returns true, if the mesh was found.</returns>
-    public static bool HasMesh(this GltfRef<Node> instance, out GltfRef<Mesh> result)
+    public static bool TryGetMesh(this GltfRef<Node> instance, out GltfRef<Mesh> result)
     {
         return instance.Mesh().TryGetValue(out result);
     }
@@ -65,7 +65,7 @@ public static class GltfRefNodeExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the camera if found.</param>
     /// <returns>Returns true, if the camera was found.</returns>
-    public static bool HasCamera(this GltfRef<Node> instance, out GltfRef<Camera> result)
+    public static bool TryGetCamera(this GltfRef<Node> instance, out GltfRef<Camera> result)
     {
         return instance.Camera().TryGetValue(out result);
     }

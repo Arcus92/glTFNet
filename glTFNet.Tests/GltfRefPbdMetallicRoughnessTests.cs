@@ -52,22 +52,22 @@ public class GltfRefPbdMetallicRoughnessTests
     }
 
     [TestMethod]
-    public void GltfRef_PbrMetallicRoughness_HasBaseColorTexture()
+    public void GltfRef_PbrMetallicRoughness_TryGetBaseColorTexture()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Materials()[0].PbrMetallicRoughness()!.Value;
-        Assert.IsTrue(item.HasBaseColorTexture(out var baseColorTexture));
+        Assert.IsTrue(item.TryGetBaseColorTexture(out var baseColorTexture));
         Assert.IsNotNull(baseColorTexture.Data);
     }
 
     [TestMethod]
-    public void GltfRef_PbrMetallicRoughness_HasBaseColorTexture_Empty()
+    public void GltfRef_PbrMetallicRoughness_TryGetBaseColorTexture_Empty()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Materials()[1].PbrMetallicRoughness()!.Value;
-        Assert.IsFalse(item.HasBaseColorTexture(out var baseColorTexture));
+        Assert.IsFalse(item.TryGetBaseColorTexture(out var baseColorTexture));
         Assert.IsNull(baseColorTexture.Data);
     }
 
@@ -92,22 +92,22 @@ public class GltfRefPbdMetallicRoughnessTests
     }
 
     [TestMethod]
-    public void GltfRef_PbrMetallicRoughness_HasMetallicRoughnessTexture()
+    public void GltfRef_PbrMetallicRoughness_TryGetMetallicRoughnessTexture()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Materials()[0].PbrMetallicRoughness()!.Value;
-        Assert.IsTrue(item.HasMetallicRoughnessTexture(out var metallicRoughnessTexture));
+        Assert.IsTrue(item.TryGetMetallicRoughnessTexture(out var metallicRoughnessTexture));
         Assert.IsNotNull(metallicRoughnessTexture.Data);
     }
 
     [TestMethod]
-    public void GltfRef_PbrMetallicRoughness_HasMetallicRoughnessTexture_Empty()
+    public void GltfRef_PbrMetallicRoughness_TryGetMetallicRoughnessTexture_Empty()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Materials()[1].PbrMetallicRoughness()!.Value;
-        Assert.IsFalse(item.HasMetallicRoughnessTexture(out var metallicRoughnessTexture));
+        Assert.IsFalse(item.TryGetMetallicRoughnessTexture(out var metallicRoughnessTexture));
         Assert.IsNull(metallicRoughnessTexture.Data);
     }
 }

@@ -104,21 +104,21 @@ public class GltfRefTests
     }
 
     [TestMethod]
-    public void GltfRef_Gltf_HasScene()
+    public void GltfRef_Gltf_TryGetScene()
     {
         var gltf = Model.MockRef();
 
-        Assert.IsTrue(gltf.HasScene(out var item));
+        Assert.IsTrue(gltf.TryGetScene(out var item));
         Assert.AreEqual(0, item.Index);
         Assert.AreEqual("scene #0", item.Data.Name);
     }
 
     [TestMethod]
-    public void GltfRef_Gltf_HasScene_Empty()
+    public void GltfRef_Gltf_TryGetScene_Empty()
     {
         var gltf = Empty.MockRef();
 
-        Assert.IsFalse(gltf.HasScene(out var item));
+        Assert.IsFalse(gltf.TryGetScene(out var item));
         Assert.IsNull(item.Data);
     }
 

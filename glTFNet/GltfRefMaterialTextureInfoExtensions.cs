@@ -28,7 +28,7 @@ public static class GltfRefMaterialTextureInfoExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the texture if found.</param>
     /// <returns>Returns true, if the texture was found.</returns>
-    public static bool HasTexture<T>(this GltfRef<T> instance, out GltfRef<Texture> result)
+    public static bool TryGetTexture<T>(this GltfRef<T> instance, out GltfRef<Texture> result)
         where T : MaterialTextureInfo
     {
         return instance.Texture().TryGetValue(out result);

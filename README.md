@@ -19,16 +19,16 @@ var inputFile = "Examples/glTF-Binary/Avocado.glb";
 await using var file = new GltfFile();
 var gltf = await file.OpenAsync(inputFile);
 
-if (!gltf.HasScene(out var scene)) return;
+if (!gltf.TryGetScene(out var scene)) return;
 
 foreach (var node in scene.Nodes())
 {
-    if (!node.HasMesh(out var mesh)) continue;
+    if (!node.TryGetMesh(out var mesh)) continue;
 
     foreach (var meshPrimitive in mesh.Primitives())
     {
-        if (!meshPrimitive.HasIndices(out var indicesAccessor)) continue;
-        if (!meshPrimitive.HasAttributes("POSITION", out var positionAccessor)) continue;
+        if (!meshPrimitive.TryGetIndices(out var indicesAccessor)) continue;
+        if (!meshPrimitive.TryGetAttribute("POSITION", out var positionAccessor)) continue;
         
         // Lazy-loading the data from the gbl file
         var indices = await indicesAccessor.Read();

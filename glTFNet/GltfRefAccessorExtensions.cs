@@ -28,7 +28,7 @@ public static class GltfRefAccessorExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the buffer view if found.</param>
     /// <returns>Returns true, if the buffer view was found.</returns>
-    public static bool HasBufferView(this GltfRef<Accessor> instance, out GltfRef<BufferView> result)
+    public static bool TryGetBufferView(this GltfRef<Accessor> instance, out GltfRef<BufferView> result)
     {
         return instance.BufferView().TryGetValue(out result);
     }

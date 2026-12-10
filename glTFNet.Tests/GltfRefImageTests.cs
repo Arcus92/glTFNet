@@ -41,23 +41,23 @@ public class GltfRefImageTests
     }
 
     [TestMethod]
-    public void GltfRef_Image_HasBufferView()
+    public void GltfRef_Image_TryGetBufferView()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Images()[0];
-        Assert.IsTrue(item.HasBufferView(out var bufferView));
+        Assert.IsTrue(item.TryGetBufferView(out var bufferView));
         Assert.AreEqual(0, bufferView.Index);
         Assert.AreEqual("bufferView #0", bufferView.Data.Name);
     }
 
     [TestMethod]
-    public void GltfRef_Image_HasBufferView_Empty()
+    public void GltfRef_Image_TryGetBufferView_Empty()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Images()[1];
-        Assert.IsFalse(item.HasBufferView(out var bufferView));
+        Assert.IsFalse(item.TryGetBufferView(out var bufferView));
         Assert.IsNull(bufferView.Data);
     }
 }

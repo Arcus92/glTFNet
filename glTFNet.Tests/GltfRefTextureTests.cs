@@ -42,23 +42,23 @@ public class GltfRefTextureTests
     }
 
     [TestMethod]
-    public void GltfRef_Texture_HasSource()
+    public void GltfRef_Texture_TryGetSource()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Textures()[0];
-        Assert.IsTrue(item.HasSource(out var source));
+        Assert.IsTrue(item.TryGetSource(out var source));
         Assert.AreEqual(0, source.Index);
         Assert.AreEqual("image #0", source.Data.Name);
     }
 
     [TestMethod]
-    public void GltfRef_Texture_HasSource_Empty()
+    public void GltfRef_Texture_TryGetSource_Empty()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Textures()[1];
-        Assert.IsFalse(item.HasSource(out var source));
+        Assert.IsFalse(item.TryGetSource(out var source));
         Assert.IsNull(source.Data);
     }
 
@@ -85,23 +85,23 @@ public class GltfRefTextureTests
     }
 
     [TestMethod]
-    public void GltfRef_Texture_HasSampler()
+    public void GltfRef_Texture_TryGetSampler()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Textures()[0];
-        Assert.IsTrue(item.HasSampler(out var sampler));
+        Assert.IsTrue(item.TryGetSampler(out var sampler));
         Assert.AreEqual(0, sampler.Index);
         Assert.AreEqual("sampler #0", sampler.Data.Name);
     }
 
     [TestMethod]
-    public void GltfRef_Texture_HasSampler_Empty()
+    public void GltfRef_Texture_TryGetSampler_Empty()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Textures()[1];
-        Assert.IsFalse(item.HasSampler(out var sampler));
+        Assert.IsFalse(item.TryGetSampler(out var sampler));
         Assert.IsNull(sampler.Data);
     }
 }

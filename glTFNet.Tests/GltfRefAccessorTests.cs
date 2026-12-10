@@ -107,23 +107,23 @@ public class GltfRefAccessorTests
     }
 
     [TestMethod]
-    public void GltfRef_Accessor_HasBufferView()
+    public void GltfRef_Accessor_TryGetBufferView()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Accessors()[0];
-        Assert.IsTrue(item.HasBufferView(out var bufferView));
+        Assert.IsTrue(item.TryGetBufferView(out var bufferView));
         Assert.AreEqual(0, bufferView.Index);
         Assert.AreEqual("bufferView #0", bufferView.Data.Name);
     }
 
     [TestMethod]
-    public void GltfRef_Accessor_HasBufferView_Empty()
+    public void GltfRef_Accessor_TryGetBufferView_Empty()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Accessors()[1];
-        Assert.IsFalse(item.HasBufferView(out var bufferView));
+        Assert.IsFalse(item.TryGetBufferView(out var bufferView));
         Assert.IsNull(bufferView.Data);
     }
 

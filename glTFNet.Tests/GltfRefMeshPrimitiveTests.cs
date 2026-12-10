@@ -89,23 +89,23 @@ public class GltfRefMeshPrimitiveTests
     }
 
     [TestMethod]
-    public void GltfRef_MeshPrimitive_HasIndices()
+    public void GltfRef_MeshPrimitive_TryGetIndices()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Meshes()[0].Primitives()[0];
-        Assert.IsTrue(item.HasIndices(out var indices));
+        Assert.IsTrue(item.TryGetIndices(out var indices));
         Assert.AreEqual(0, indices.Index);
         Assert.AreEqual("accessor #0", indices.Data.Name);
     }
 
     [TestMethod]
-    public void GltfRef_MeshPrimitive_HasIndices_Empty()
+    public void GltfRef_MeshPrimitive_TryGetIndices_Empty()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Meshes()[0].Primitives()[1];
-        Assert.IsFalse(item.HasIndices(out var indices));
+        Assert.IsFalse(item.TryGetIndices(out var indices));
         Assert.IsNull(indices.Data);
     }
 
@@ -132,23 +132,23 @@ public class GltfRefMeshPrimitiveTests
     }
 
     [TestMethod]
-    public void GltfRef_MeshPrimitive_HasMaterial()
+    public void GltfRef_MeshPrimitive_TryGetMaterial()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Meshes()[0].Primitives()[0];
-        Assert.IsTrue(item.HasMaterial(out var material));
+        Assert.IsTrue(item.TryGetMaterial(out var material));
         Assert.AreEqual(0, material.Index);
         Assert.AreEqual("material #0", material.Data.Name);
     }
 
     [TestMethod]
-    public void GltfRef_MeshPrimitive_HasMaterial_Empty()
+    public void GltfRef_MeshPrimitive_TryGetMaterial_Empty()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Meshes()[0].Primitives()[1];
-        Assert.IsFalse(item.HasMaterial(out var material));
+        Assert.IsFalse(item.TryGetMaterial(out var material));
         Assert.IsNull(material.Data);
     }
 
@@ -174,23 +174,23 @@ public class GltfRefMeshPrimitiveTests
     }
 
     [TestMethod]
-    public void GltfRef_MeshPrimitive_HasAttributes()
+    public void GltfRef_MeshPrimitive_TryGetAttribute()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Meshes()[0].Primitives()[0];
-        Assert.IsTrue(item.HasAttribute("POSITION", out var attribute));
+        Assert.IsTrue(item.TryGetAttribute("POSITION", out var attribute));
         Assert.AreEqual(0, attribute.Index);
         Assert.AreEqual("accessor #0", attribute.Data.Name);
     }
 
     [TestMethod]
-    public void GltfRef_MeshPrimitive_HasAttributes_Invalid()
+    public void GltfRef_MeshPrimitive_TryGetAttribute_Invalid()
     {
         var gltf = Empty.MockRef();
 
         var item = gltf.Meshes()[0].Primitives()[0];
-        Assert.IsFalse(item.HasAttribute("POSITION", out var attribute));
+        Assert.IsFalse(item.TryGetAttribute("POSITION", out var attribute));
         Assert.IsNull(attribute.Data);
     }
 }

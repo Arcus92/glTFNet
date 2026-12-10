@@ -30,7 +30,7 @@ public static class GltfRefBufferViewExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the buffer if found.</param>
     /// <returns>Returns true, if the buffer was found.</returns>
-    public static bool HasBuffer(this GltfRef<BufferView> instance, out GltfRef<Buffer> result)
+    public static bool TryGetBuffer(this GltfRef<BufferView> instance, out GltfRef<Buffer> result)
     {
         return instance.Buffer().TryGetValue(out result);
     }

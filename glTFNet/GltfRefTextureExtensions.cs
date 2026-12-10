@@ -28,7 +28,7 @@ public static class GltfRefTextureExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the image if found.</param>
     /// <returns>Returns true, if the image was found.</returns>
-    public static bool HasSource(this GltfRef<Texture> instance, out GltfRef<Image> result)
+    public static bool TryGetSource(this GltfRef<Texture> instance, out GltfRef<Image> result)
     {
         return instance.Source().TryGetValue(out result);
     }
@@ -52,7 +52,7 @@ public static class GltfRefTextureExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the sampler if found.</param>
     /// <returns>Returns true, if the sampler was found.</returns>
-    public static bool HasSampler(this GltfRef<Texture> instance, out GltfRef<Sampler> result)
+    public static bool TryGetSampler(this GltfRef<Texture> instance, out GltfRef<Sampler> result)
     {
         return instance.Sampler().TryGetValue(out result);
     }

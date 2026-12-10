@@ -28,7 +28,7 @@ public static class GltfRefMeshPrimitiveExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the accessor if found.</param>
     /// <returns>Returns true, if the accessor was found.</returns>
-    public static bool HasIndices(this GltfRef<MeshPrimitive> instance, out GltfRef<Accessor> result)
+    public static bool TryGetIndices(this GltfRef<MeshPrimitive> instance, out GltfRef<Accessor> result)
     {
         return instance.Indices().TryGetValue(out result);
     }
@@ -52,7 +52,7 @@ public static class GltfRefMeshPrimitiveExtensions
     /// <param name="attributeName">The attribute name to find.</param>
     /// <param name="result">Returns the accessor if found.</param>
     /// <returns>Returns true, if the accessor was found.</returns>
-    public static bool HasAttribute(this GltfRef<MeshPrimitive> instance, string attributeName,
+    public static bool TryGetAttribute(this GltfRef<MeshPrimitive> instance, string attributeName,
         out GltfRef<Accessor> result)
     {
         return instance.Attributes().TryGetValue(attributeName, out result);
@@ -77,7 +77,7 @@ public static class GltfRefMeshPrimitiveExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the material if found.</param>
     /// <returns>Returns true, if the material was found.</returns>
-    public static bool HasMaterial(this GltfRef<MeshPrimitive> instance, out GltfRef<Material> result)
+    public static bool TryGetMaterial(this GltfRef<MeshPrimitive> instance, out GltfRef<Material> result)
     {
         return instance.Material().TryGetValue(out result);
     }

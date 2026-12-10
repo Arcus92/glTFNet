@@ -46,22 +46,22 @@ public class GltfRefMaterialTests
     }
 
     [TestMethod]
-    public void GltfRef_Material_HasPbrMetallicRoughness()
+    public void GltfRef_Material_TryGetPbrMetallicRoughness()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Materials()[0];
-        Assert.IsTrue(item.HasPbrMetallicRoughness(out var pbrMetallicRoughness));
+        Assert.IsTrue(item.TryGetPbrMetallicRoughness(out var pbrMetallicRoughness));
         Assert.IsNotNull(pbrMetallicRoughness.Data);
     }
 
     [TestMethod]
-    public void GltfRef_Material_HasPbrMetallicRoughness_Empty()
+    public void GltfRef_Material_TryGetPbrMetallicRoughness_Empty()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Materials()[1];
-        Assert.IsFalse(item.HasPbrMetallicRoughness(out var pbrMetallicRoughness));
+        Assert.IsFalse(item.TryGetPbrMetallicRoughness(out var pbrMetallicRoughness));
         Assert.IsNull(pbrMetallicRoughness.Data);
     }
 
@@ -86,22 +86,22 @@ public class GltfRefMaterialTests
     }
 
     [TestMethod]
-    public void GltfRef_Material_HasNormalTexture()
+    public void GltfRef_Material_TryGetNormalTexture()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Materials()[0];
-        Assert.IsTrue(item.HasNormalTexture(out var normalTexture));
+        Assert.IsTrue(item.TryGetNormalTexture(out var normalTexture));
         Assert.IsNotNull(normalTexture.Data);
     }
 
     [TestMethod]
-    public void GltfRef_Material_HasNormalTexture_Empty()
+    public void GltfRef_Material_TryGetNormalTexture_Empty()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Materials()[1];
-        Assert.IsFalse(item.HasNormalTexture(out var normalTexture));
+        Assert.IsFalse(item.TryGetNormalTexture(out var normalTexture));
         Assert.IsNull(normalTexture.Data);
     }
 
@@ -126,22 +126,22 @@ public class GltfRefMaterialTests
     }
 
     [TestMethod]
-    public void GltfRef_Material_HasOcclusionTexture()
+    public void GltfRef_Material_TryGetOcclusionTexture()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Materials()[0];
-        Assert.IsTrue(item.HasOcclusionTexture(out var occlusionTexture));
+        Assert.IsTrue(item.TryGetOcclusionTexture(out var occlusionTexture));
         Assert.IsNotNull(occlusionTexture.Data);
     }
 
     [TestMethod]
-    public void GltfRef_Material_HasOcclusionTexture_Empty()
+    public void GltfRef_Material_TryGetOcclusionTexture_Empty()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Materials()[1];
-        Assert.IsFalse(item.HasOcclusionTexture(out var occlusionTexture));
+        Assert.IsFalse(item.TryGetOcclusionTexture(out var occlusionTexture));
         Assert.IsNull(occlusionTexture.Data);
     }
 
@@ -166,22 +166,22 @@ public class GltfRefMaterialTests
     }
 
     [TestMethod]
-    public void GltfRef_Material_HasEmissiveTexture()
+    public void GltfRef_Material_TryGetEmissiveTexture()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Materials()[0];
-        Assert.IsTrue(item.HasEmissiveTexture(out var emissiveTexture));
+        Assert.IsTrue(item.TryGetEmissiveTexture(out var emissiveTexture));
         Assert.IsNotNull(emissiveTexture.Data);
     }
 
     [TestMethod]
-    public void GltfRef_Material_HasEmissiveTexture_Empty()
+    public void GltfRef_Material_TryGetEmissiveTexture_Empty()
     {
         var gltf = Model.MockRef();
 
         var item = gltf.Materials()[1];
-        Assert.IsFalse(item.HasEmissiveTexture(out var emissiveTexture));
+        Assert.IsFalse(item.TryGetEmissiveTexture(out var emissiveTexture));
         Assert.IsNull(emissiveTexture.Data);
     }
 }
