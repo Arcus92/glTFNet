@@ -1,8 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using glTFNet.Generator.Schema;
-using glTFNet.Generator.Types;
+using glTFNet.Generator.Definitions;
+using glTFNet.Generator.JsonSchema;
 using glTFNet.Generator.Utils;
 
 namespace glTFNet.Generator.Analyser;
@@ -15,17 +15,17 @@ public class SchemaAnalyser
     /// <summary>
     ///     The list of input files.
     /// </summary>
-    private readonly List<JsonSchemaContext> _schemas = [];
+    private readonly List<SchemaContext> _schemas = [];
 
     /// <summary>
-    ///     The found types by type name.
+    ///     The exported types by type name.
     /// </summary>
-    private readonly List<ISchemaGeneratedType> _types = [];
+    private readonly List<ITypeDefinition> _types = [];
 
     /// <summary>
-    ///     Gets all found types.
+    ///     Gets all exported types.
     /// </summary>
-    public IReadOnlyList<ISchemaGeneratedType> Types => _types.AsReadOnly();
+    public IReadOnlyList<ITypeDefinition> Types => _types.AsReadOnly();
 
     /// <summary>
     ///     Clears and resets the analyzer.
@@ -42,7 +42,7 @@ public class SchemaAnalyser
     /// <param name="schema">The JSON schema.</param>
     /// <param name="refName">The schema reference name.</param>
     /// <param name="ns">The destination namespace.</param>
-    public void Add(JsonSchema schema, string refName, string ns)
+    public void Add(Schema schema, string refName, string ns)
     {
         var className = refName;
 
@@ -62,7 +62,7 @@ public class SchemaAnalyser
         if (_schemas.Any(t => t.ClassName == className))
             throw new InvalidOperationException($"Cannot generate a unique class name for {ns}.{refName}");
 
-        _schemas.Add(JsonSchemaContext.From(schema).WithRefName(refName).WithClassName(className).WithNamespace(ns));
+        _schemas.Add(SchemaContext.From(schema).WithRefName(refName).WithClassName(className).WithNamespace(ns));
     }
 
     /// <summary>
@@ -72,7 +72,7 @@ public class SchemaAnalyser
     /// <param name="ns">The destination namespace.</param>
     public async Task Add(string path, string ns)
     {
-        var schema = await JsonSchemaLoader.Load(path);
+        var schema = await SchemaLoader.Load(path);
         var fileName = Path.GetFileName(path);
         var className = GetCSharpClassName(fileName);
         Add(schema, className, ns);
@@ -101,7 +101,7 @@ public class SchemaAnalyser
     ///     Analyses the given schema.
     /// </summary>
     /// <param name="context">The schema to analyze.</param>
-    private void Analyse(JsonSchemaContext context)
+    private void Analyse(SchemaContext context)
     {
         var schema = context.Schema;
         if (schema is null)
@@ -113,10 +113,10 @@ public class SchemaAnalyser
 
         var className = context.ClassName;
         var classDescription = schema.DetailedDescription ?? schema.Description;
-        var properties = new List<SchemaClassProperty>();
+        var properties = new List<PropertyDefinition>();
 
         // Inheritance
-        ISchemaType? parentClass = null;
+        IDefinition? parentClass = null;
         if (schema.AllOf is not null && schema.AllOf.Length == 1)
         {
             parentClass = GetSchemaType(context.SubSchema(schema.AllOf[0]));
@@ -125,7 +125,7 @@ public class SchemaAnalyser
         else if (schema.AdditionalProperties is not null)
         {
             var valueType = GetSchemaType(context.SubSchema(schema.AdditionalProperties));
-            parentClass = SchemaType.Dictionary.MakeGenericType(SchemaType.String, valueType);
+            parentClass = Definition.Dictionary.MakeGenericType(Definition.String, valueType);
         }
         // Inherit from ref
         else if (schema.Ref is not null)
@@ -148,7 +148,7 @@ public class SchemaAnalyser
                 var propertyType = GetSchemaType(context.Property(propertySchema, propertyName));
                 var propertyDescription = propertySchema.DetailedDescription ?? propertySchema.Description;
 
-                properties.Add(new SchemaClassProperty
+                properties.Add(new PropertyDefinition
                 {
                     Name = propertyName,
                     Type = propertyType,
@@ -158,7 +158,7 @@ public class SchemaAnalyser
                 });
             }
 
-        _types.Add(new SchemaClass
+        _types.Add(new ClassDefinition
         {
             Name = className,
             Namespace = context.Namespace ?? "",
@@ -174,7 +174,7 @@ public class SchemaAnalyser
     /// <param name="schema">The class schema to check for the property.</param>
     /// <param name="propertyName">The property name to check.</param>
     /// <returns>Returns true, if the property is required by this schema.</returns>
-    private static bool IsPropertyRequired(JsonSchema schema, string propertyName)
+    private static bool IsPropertyRequired(Schema schema, string propertyName)
     {
         return schema.Required is not null && schema.Required.Contains(propertyName);
     }
@@ -184,10 +184,10 @@ public class SchemaAnalyser
     /// </summary>
     /// <param name="context">The schema context to convert to a C# type.</param>
     /// <returns>Returns the C# type information.</returns>
-    private ISchemaType GetSchemaType(JsonSchemaContext context)
+    private IDefinition GetSchemaType(SchemaContext context)
     {
         var schema = context.Schema;
-        if (schema is null) return SchemaType.Object;
+        if (schema is null) return Definition.Object;
 
         // Resolve type reference, but only if the id isn't set and this is not its own class.
         if (schema.Ref is not null && schema.Id is null)
@@ -206,13 +206,13 @@ public class SchemaAnalyser
             {
                 if (schema is { MinItems: 4, MaxItems: 4 })
                 {
-                    if (context.ParentPropertyName == "Rotation") return SchemaType.Quaternion;
-                    return SchemaType.Vector4;
+                    if (context.ParentPropertyName == "Rotation") return Definition.Quaternion;
+                    return Definition.Vector4;
                 }
 
-                if (schema is { MinItems: 3, MaxItems: 3 }) return SchemaType.Vector3;
-                if (schema is { MinItems: 2, MaxItems: 2 }) return SchemaType.Vector2;
-                if (schema is { MinItems: 16, MaxItems: 16 }) return SchemaType.Matrix4x4;
+                if (schema is { MinItems: 3, MaxItems: 3 }) return Definition.Vector3;
+                if (schema is { MinItems: 2, MaxItems: 2 }) return Definition.Vector2;
+                if (schema is { MinItems: 16, MaxItems: 16 }) return Definition.Matrix4x4;
             }
 
             var itemType = GetSchemaType(context.SubSchema(schema.Items));
@@ -222,7 +222,7 @@ public class SchemaAnalyser
         // Object
         if (schema.Type == "object")
             if (context.ClassName is not null && context.Namespace is not null)
-                return new SchemaTypeReference(context.ClassName, context.Namespace);
+                return new ReferenceDefinition(context.ClassName, context.Namespace);
 
         // Handle enum type
         if (TryGetEnumType(context, out var enumType))
@@ -232,16 +232,16 @@ public class SchemaAnalyser
         }
 
         // Boolean
-        if (schema.Type == "boolean") return SchemaType.Boolean;
+        if (schema.Type == "boolean") return Definition.Boolean;
 
         // Integer
-        if (schema.Type == "integer") return SchemaType.Integer;
+        if (schema.Type == "integer") return Definition.Integer;
 
         // Number
-        if (schema.Type == "number") return SchemaType.Single;
+        if (schema.Type == "number") return Definition.Single;
 
         // String
-        if (schema.Type == "string") return SchemaType.String;
+        if (schema.Type == "string") return Definition.String;
 
         // Handle inherit type if nothing else matches
         if (schema.AllOf is not null)
@@ -255,11 +255,11 @@ public class SchemaAnalyser
         if (schema.AdditionalProperties is not null)
         {
             var valueType = GetSchemaType(context.SubSchema(schema.AdditionalProperties));
-            return SchemaType.Dictionary.MakeGenericType(SchemaType.String, valueType);
+            return Definition.Dictionary.MakeGenericType(Definition.String, valueType);
         }
 
         // Unknown
-        return SchemaType.Object;
+        return Definition.Object;
     }
 
 
@@ -269,7 +269,7 @@ public class SchemaAnalyser
     /// <param name="context">The schema context to convert to a C# type.</param>
     /// <param name="schemaRef">The schema reference name.</param>
     /// <returns>Returns the C# type information.</returns>
-    private ISchemaType? GetSchemaTypeFromRef(JsonSchemaContext context, string schemaRef)
+    private IDefinition? GetSchemaTypeFromRef(SchemaContext context, string schemaRef)
     {
         // References a definition inside the current schema.
         if (schemaRef.StartsWith("#/definitions/") && context.Root?.Definitions is not null)
@@ -294,7 +294,7 @@ public class SchemaAnalyser
     /// <param name="ns">The current namespace to look into.</param>
     /// <param name="result">Returns the found schema context.</param>
     /// <returns>Returns true, if the schema was found.</returns>
-    private bool TryGetExternalSchema(string name, string? ns, out JsonSchemaContext result)
+    private bool TryGetExternalSchema(string name, string? ns, out SchemaContext result)
     {
         result = _schemas.FirstOrDefault(x => x.RefName == name && x.Namespace == ns);
         if (result.Schema is not null) return true;
@@ -310,16 +310,16 @@ public class SchemaAnalyser
     ///     Extracts the enum type name from a collection of 'AnyOf'.
     /// </summary>
     /// <param name="context">The current schema context.</param>
-    /// <param name="enumType">Returns the enum type info.</param>
+    /// <param name="enumDefinitionType">Returns the enum type info.</param>
     /// <returns>Returns true, if the type name could be extracted.</returns>
-    private bool TryGetEnumType(JsonSchemaContext context, [MaybeNullWhen(false)] out SchemaEnum enumType)
+    private bool TryGetEnumType(SchemaContext context, [MaybeNullWhen(false)] out EnumDefinition enumDefinitionType)
     {
         var anyOf = context.Schema?.AnyOf;
 
-        enumType = null;
+        enumDefinitionType = null;
         if (anyOf is null || anyOf.Length == 0) return false;
 
-        var values = new List<SchemaEnumValue>();
+        var values = new List<EnumValueDefinition>();
 
         // Finding the common type for this value
         string? sharedType = null;
@@ -347,7 +347,7 @@ public class SchemaAnalyser
                 if (!string.IsNullOrEmpty(valueName))
                 {
                     var name = GetCSharpEnumName(valueName);
-                    values.Add(new SchemaEnumValue
+                    values.Add(new EnumValueDefinition
                     {
                         Name = name,
                         IntegerValue = integerValue,
@@ -368,27 +368,27 @@ public class SchemaAnalyser
             return false;
         }
 
-        ISchemaType enumValueType;
+        IDefinition enumValue;
         switch (sharedType)
         {
             case "boolean":
-                enumValueType = SchemaType.Boolean;
+                enumValue = Definition.Boolean;
                 break;
             case "integer":
-                enumValueType = SchemaType.Integer;
+                enumValue = Definition.Integer;
                 break;
             case "string":
-                enumValueType = SchemaType.String;
+                enumValue = Definition.String;
                 break;
             default:
                 return false;
         }
 
-        enumType = new SchemaEnum
+        enumDefinitionType = new EnumDefinition
         {
             Name = $"{context.ParentClassName}{context.ParentPropertyName}",
             Namespace = context.Namespace ?? "",
-            Type = enumValueType,
+            Type = enumValue,
             Values = values
         };
         return true;
@@ -397,7 +397,7 @@ public class SchemaAnalyser
     /// <summary>
     ///     Returns the CSharp class name from the given schema id.
     /// </summary>
-    /// <param name="schemaId">The <see cref="JsonSchema.Id" />.</param>
+    /// <param name="schemaId">The <see cref="Schema.Id" />.</param>
     /// <returns>Returns a CSharp class name.</returns>
     private static string GetCSharpClassName(string schemaId)
     {

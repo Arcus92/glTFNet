@@ -1,9 +1,9 @@
-namespace glTFNet.Generator.Types;
+namespace glTFNet.Generator.Definitions;
 
 /// <summary>
-///     Describes a possible enum value of <see cref="ISchemaType" />.
+///     Describes a possible enum value of <see cref="IDefinition" />.
 /// </summary>
-public class SchemaEnumValue
+public class EnumValueDefinition
 {
     /// <summary>
     ///     Gets name of the enum value.

@@ -1,31 +1,31 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace glTFNet.Generator.Schema.Converters;
+namespace glTFNet.Generator.JsonSchema.Converters;
 
 /// <summary>
 ///     A special converter for JSON schemas that support arrays.
 /// </summary>
-public class SchemaTypeConverter : JsonConverter<JsonSchemaTypeList>
+public class SchemaTypeListConverter : JsonConverter<SchemaTypeList>
 {
     /// <inheritdoc />
-    public override JsonSchemaTypeList Read(ref Utf8JsonReader reader, Type typeToConvert,
+    public override SchemaTypeList Read(ref Utf8JsonReader reader, Type typeToConvert,
         JsonSerializerOptions options)
     {
         switch (reader.TokenType)
         {
             case JsonTokenType.StartArray:
                 var types = JsonSerializer.Deserialize<string[]>(ref reader, options)!;
-                return new JsonSchemaTypeList(types);
+                return new SchemaTypeList(types);
             case JsonTokenType.String:
-                return new JsonSchemaTypeList(reader.GetString()!);
+                return new SchemaTypeList(reader.GetString()!);
             default:
                 throw new JsonException($"Unexpected token type: {reader.TokenType}");
         }
     }
 
     /// <inheritdoc />
-    public override void Write(Utf8JsonWriter writer, JsonSchemaTypeList value, JsonSerializerOptions options)
+    public override void Write(Utf8JsonWriter writer, SchemaTypeList value, JsonSerializerOptions options)
     {
         if (value.Types.Length == 1)
         {

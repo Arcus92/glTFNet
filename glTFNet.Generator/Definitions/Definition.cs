@@ -2,121 +2,121 @@ using System.Numerics;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace glTFNet.Generator.Types;
+namespace glTFNet.Generator.Definitions;
 
 /// <summary>
 ///     Describes a referenced type by a schema.
 /// </summary>
-public interface ISchemaType
+public interface IDefinition
 {
     /// <summary>
     ///     Gets the C# type name in the given context.
     /// </summary>
     /// <param name="context"></param>
     /// <returns>Returns the type name.</returns>
-    string GetName(SchemaTypeContext context);
+    string GetName(ContextDefinition context);
 }
 
 /// <summary>
-///     Helper class for <see cref="ISchemaType" />.
+///     Helper class for <see cref="IDefinition" />.
 /// </summary>
-public static class SchemaType
+public static class Definition
 {
     /// <summary>
     ///     Gets the <see cref="object" /> type.
     /// </summary>
-    public static ISchemaType Object { get; } = From<object>();
+    public static IDefinition Object { get; } = From<object>();
 
     /// <summary>
     ///     Gets the <see cref="int" /> type.
     /// </summary>
-    public static ISchemaType Integer { get; } = From<int>();
+    public static IDefinition Integer { get; } = From<int>();
 
     /// <summary>
     ///     Gets the <see cref="float" /> type.
     /// </summary>
-    public static ISchemaType Single { get; } = From<float>();
+    public static IDefinition Single { get; } = From<float>();
 
     /// <summary>
     ///     Gets the <see cref="string" /> type.
     /// </summary>
-    public static ISchemaType String { get; } = From<string>();
+    public static IDefinition String { get; } = From<string>();
 
     /// <summary>
     ///     Gets the <see cref="bool" /> type.
     /// </summary>
-    public static ISchemaType Boolean { get; } = From<bool>();
+    public static IDefinition Boolean { get; } = From<bool>();
 
     /// <summary>
     ///     Gets the <see cref="System.Numerics.Vector2" /> type.
     /// </summary>
-    public static ISchemaType Vector2 { get; } = From<Vector2>();
+    public static IDefinition Vector2 { get; } = From<Vector2>();
 
     /// <summary>
     ///     Gets the <see cref="System.Numerics.Vector3" /> type.
     /// </summary>
-    public static ISchemaType Vector3 { get; } = From<Vector3>();
+    public static IDefinition Vector3 { get; } = From<Vector3>();
 
     /// <summary>
     ///     Gets the <see cref="System.Numerics.Vector4" /> type.
     /// </summary>
-    public static ISchemaType Vector4 { get; } = From<Vector4>();
+    public static IDefinition Vector4 { get; } = From<Vector4>();
 
     /// <summary>
     ///     Gets the <see cref="System.Numerics.Quaternion" /> type.
     /// </summary>
-    public static ISchemaType Quaternion { get; } = From<Quaternion>();
+    public static IDefinition Quaternion { get; } = From<Quaternion>();
 
     /// <summary>
     ///     Gets the <see cref="System.Numerics.Matrix4x4" /> type.
     /// </summary>
-    public static ISchemaType Matrix4x4 { get; } = From<Matrix4x4>();
+    public static IDefinition Matrix4x4 { get; } = From<Matrix4x4>();
 
     /// <summary>
     ///     Gets the <see cref="Dictionary" /> type.
     /// </summary>
-    public static ISchemaType Dictionary { get; } = From(typeof(Dictionary<,>));
+    public static IDefinition Dictionary { get; } = From(typeof(Dictionary<,>));
 
     /// <summary>
     ///     Creates an array type information of this type.
     /// </summary>
-    /// <param name="schemaType">The schema type.</param>
+    /// <param name="schema">The schema type.</param>
     /// <returns>Returns the new array type.</returns>
-    public static ISchemaType AsArray(this ISchemaType schemaType)
+    public static IDefinition AsArray(this IDefinition schema)
     {
-        return new SchemaTypeArray(schemaType);
+        return new ArrayDefinition(schema);
     }
 
     /// <summary>
     ///     Creates a nullable type information of this type.
     /// </summary>
-    /// <param name="schemaType">The schema type.</param>
+    /// <param name="schema">The schema type.</param>
     /// <returns>Returns the new nullable type.</returns>
-    public static ISchemaType AsNullable(this ISchemaType schemaType)
+    public static IDefinition AsNullable(this IDefinition schema)
     {
-        return new SchemaTypeNullable(schemaType);
+        return new NullableDefinition(schema);
     }
 
     /// <summary>
     ///     Returns the type syntax.
     /// </summary>
     /// <param name="context">The current type context.</param>
-    /// <param name="schemaType">The schema type.</param>
+    /// <param name="schema">The schema type.</param>
     /// <returns>Returns the type syntax.</returns>
-    public static TypeSyntax AsTypeSyntax(this ISchemaType schemaType, SchemaTypeContext context)
+    public static TypeSyntax AsTypeSyntax(this IDefinition schema, ContextDefinition context)
     {
-        return SyntaxFactory.ParseTypeName(schemaType.GetName(context));
+        return SyntaxFactory.ParseTypeName(schema.GetName(context));
     }
 
     /// <summary>
     ///     Returns the attribute syntax name.
     /// </summary>
     /// <param name="context">The current type context.</param>
-    /// <param name="schemaType">The schema type.</param>
+    /// <param name="schema">The schema type.</param>
     /// <returns>Returns the attribute syntax.</returns>
-    public static AttributeSyntax AsAttributeSyntax(this ISchemaType schemaType, SchemaTypeContext context)
+    public static AttributeSyntax AsAttributeSyntax(this IDefinition schema, ContextDefinition context)
     {
-        var name = schemaType.GetName(context);
+        var name = schema.GetName(context);
         if (name.EndsWith("Attribute")) name = name[..^9];
         return SyntaxFactory.Attribute(SyntaxFactory.ParseName(name));
     }
@@ -125,22 +125,22 @@ public static class SchemaType
     ///     Returns a generic type reference from this type.
     /// </summary>
     /// <param name="types">The list of generic types.</param>
-    /// <param name="schemaType">The schema type.</param>
+    /// <param name="schema">The schema type.</param>
     /// <returns>Returns a new type reference.</returns>
-    public static SchemaTypeNativeGeneric MakeGenericType(this ISchemaType schemaType, params ISchemaType[] types)
+    public static NativeTypeGenericDefinition MakeGenericType(this IDefinition schema, params IDefinition[] types)
     {
-        return new SchemaTypeNativeGeneric(schemaType, types);
+        return new NativeTypeGenericDefinition(schema, types);
     }
 
     /// <summary>
     ///     Returns if this type matches the type information.
     /// </summary>
-    /// <param name="schemaType">The schema type.</param>
+    /// <param name="schema">The schema type.</param>
     /// <typeparam name="T">The type to check.</typeparam>
     /// <returns>Returns true, if the type matches.</returns>
-    public static bool Is<T>(this ISchemaType schemaType)
+    public static bool Is<T>(this IDefinition schema)
     {
-        if (schemaType is SchemaTypeNative schemaTypeNative) return schemaTypeNative.Type == typeof(T);
+        if (schema is NativeTypeDefinition schemaTypeNative) return schemaTypeNative.Type == typeof(T);
         return false;
     }
 
@@ -149,9 +149,9 @@ public static class SchemaType
     /// </summary>
     /// <param name="type">The type to create.</param>
     /// <returns>Returns the type information instance.</returns>
-    public static ISchemaType From(Type type)
+    public static IDefinition From(Type type)
     {
-        return new SchemaTypeNative(type);
+        return new NativeTypeDefinition(type);
     }
 
     /// <summary>
@@ -159,8 +159,8 @@ public static class SchemaType
     /// </summary>
     /// <typeparam name="T">The type to create.</typeparam>
     /// <returns>Returns the type information instance.</returns>
-    public static ISchemaType From<T>()
+    public static IDefinition From<T>()
     {
-        return new SchemaTypeNative(typeof(T));
+        return new NativeTypeDefinition(typeof(T));
     }
 }

@@ -1,26 +1,26 @@
 using System.Text;
 
-namespace glTFNet.Generator.Types;
+namespace glTFNet.Generator.Definitions;
 
 /// <summary>
 ///     A reference to a generic type.
 /// </summary>
 /// <param name="type">The base type.</param>
 /// <param name="genericTypes">The generic type arguments.</param>
-public class SchemaTypeNativeGeneric(ISchemaType type, params ISchemaType[] genericTypes) : ISchemaType
+public class NativeTypeGenericDefinition(IDefinition type, params IDefinition[] genericTypes) : IDefinition
 {
     /// <summary>
     ///     Gets the internal type.
     /// </summary>
-    public ISchemaType Type { get; } = type;
+    public IDefinition Type { get; } = type;
 
     /// <summary>
     ///     Gets the generic types.
     /// </summary>
-    public ISchemaType[] GenericTypes { get; } = genericTypes;
+    public IDefinition[] GenericTypes { get; } = genericTypes;
 
     /// <inheritdoc />
-    public string GetName(SchemaTypeContext context)
+    public string GetName(ContextDefinition context)
     {
         var builder = new StringBuilder();
 

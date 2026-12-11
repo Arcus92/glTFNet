@@ -3,7 +3,8 @@ using System.Runtime.Serialization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
-using glTFNet.Generator.Types;
+using glTFNet.Generator.Analyser;
+using glTFNet.Generator.Definitions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -12,6 +13,13 @@ using Formatter = Microsoft.CodeAnalysis.Formatting.Formatter;
 
 namespace glTFNet.Generator;
 
+/// <summary>
+///     The C# code generator for the exported types of the <see cref="SchemaAnalyser"/>. 
+/// </summary>
+/// <param name="rootPath">The root directory to write the C# type files to.</param>
+/// <param name="rootNamespace">The root namespace of the exported type files.</param>
+/// <param name="jsonConverterNamespace">The namespace where the JSON converters are located.</param>
+/// <param name="jsonConverterNames">The class names of the JSON converters.</param>
 public class SchemaCodeGenerator(
     string rootPath,
     string rootNamespace,
@@ -19,32 +27,32 @@ public class SchemaCodeGenerator(
     string[] jsonConverterNames)
 {
     // Class types
-    private static readonly SchemaTypeNative TypeSerializableAttribute = new(typeof(SerializableAttribute));
-    private static readonly SchemaTypeNative TypeJsonIgnoreAttribute = new(typeof(JsonIgnoreAttribute));
-    private static readonly SchemaTypeNative TypeEnumMember = new(typeof(EnumMemberAttribute));
-    private static readonly SchemaTypeNative TypeJsonConverterAttribute = new(typeof(JsonConverterAttribute));
+    private static readonly NativeTypeDefinition SerializableAttribute = new(typeof(SerializableAttribute));
+    private static readonly NativeTypeDefinition JsonIgnoreAttribute = new(typeof(JsonIgnoreAttribute));
+    private static readonly NativeTypeDefinition EnumMember = new(typeof(EnumMemberAttribute));
+    private static readonly NativeTypeDefinition JsonConverterAttribute = new(typeof(JsonConverterAttribute));
 
     // Serializer context types
-    private static readonly SchemaTypeNative TypeJsonSerializerContext = new(typeof(JsonSerializerContext));
-    private static readonly SchemaTypeNative TypeJsonSerializableAttribute = new(typeof(JsonSerializableAttribute));
+    private static readonly NativeTypeDefinition JsonSerializerContext = new(typeof(JsonSerializerContext));
+    private static readonly NativeTypeDefinition JsonSerializableAttribute = new(typeof(JsonSerializableAttribute));
 
-    private static readonly SchemaTypeNative TypeJsonSourceGenerationOptionsAttribute =
+    private static readonly NativeTypeDefinition JsonSourceGenerationOptionsAttribute =
         new(typeof(JsonSourceGenerationOptionsAttribute));
 
-    private static readonly SchemaTypeNative TypeJsonKnownNamingPolicy = new(typeof(JsonKnownNamingPolicy));
+    private static readonly NativeTypeDefinition JsonKnownNamingPolicy = new(typeof(JsonKnownNamingPolicy));
 
     private static readonly string[] DefaultUsings = ["System", "System.Collections.Generic"];
 
     /// <summary>
     ///     The current type context.
     /// </summary>
-    private SchemaTypeContext _context = SchemaTypeContext.Empty;
+    private ContextDefinition _context = ContextDefinition.Empty;
 
     /// <summary>
     ///     Exports all schema files to the given directory.
     /// </summary>
     /// <param name="types">The types to generate.</param>
-    public async Task WriteModelTypes(IEnumerable<ISchemaGeneratedType> types)
+    public async Task WriteModelTypes(IEnumerable<ITypeDefinition> types)
     {
         foreach (var type in types) await WriteModelType(type);
     }
@@ -53,7 +61,7 @@ public class SchemaCodeGenerator(
     ///     Exports a schema file to the given directory.
     /// </summary>
     /// <param name="type">The type to generate.</param>
-    public async Task WriteModelType(ISchemaGeneratedType type)
+    public async Task WriteModelType(ITypeDefinition type)
     {
         var outputPath = GetNamespacePath(type.Namespace);
         Directory.CreateDirectory(outputPath);
@@ -74,7 +82,7 @@ public class SchemaCodeGenerator(
     /// <param name="types">The list of generated types added to the serializer.</param>
     /// <param name="serializerClassName">The class name of the JSON serializer context.</param>
     /// <param name="serializerNamespace">The namespace of the JSON serializer context.</param>
-    public async Task WriteJsonSerializerContext(IReadOnlyList<ISchemaGeneratedType> types, string serializerClassName,
+    public async Task WriteJsonSerializerContext(IReadOnlyList<ITypeDefinition> types, string serializerClassName,
         string serializerNamespace)
     {
         var outputPath = GetNamespacePath(serializerNamespace);
@@ -93,9 +101,9 @@ public class SchemaCodeGenerator(
     /// </summary>
     /// <param name="type">The type to generate.</param>
     /// <returns>Returns the whole compilation unit of the type.</returns>
-    private CompilationUnitSyntax? CreateCodeFromType(ISchemaGeneratedType type)
+    private CompilationUnitSyntax? CreateCodeFromType(ITypeDefinition type)
     {
-        _context = new SchemaTypeContext
+        _context = new ContextDefinition
         {
             Namespace = type.Namespace,
             Usings = new List<string>(DefaultUsings)
@@ -103,8 +111,8 @@ public class SchemaCodeGenerator(
 
         return type switch
         {
-            SchemaClass schemaClass => CreateCodeFromClass(schemaClass),
-            SchemaEnum schemaEnum => CreateCodeFromEnum(schemaEnum),
+            ClassDefinition schemaClass => CreateCodeFromClass(schemaClass),
+            EnumDefinition schemaEnum => CreateCodeFromEnum(schemaEnum),
             _ => null
         };
     }
@@ -132,7 +140,7 @@ public class SchemaCodeGenerator(
     /// </summary>
     /// <param name="type">The class type to generate.</param>
     /// <returns>Returns the whole compilation unit of the class.</returns>
-    private CompilationUnitSyntax CreateCodeFromEnum(SchemaEnum type)
+    private CompilationUnitSyntax CreateCodeFromEnum(EnumDefinition type)
     {
         var unit = SyntaxFactory.CompilationUnit();
 
@@ -143,13 +151,13 @@ public class SchemaCodeGenerator(
             .AddModifiers(SyntaxFactory.Token(SyntaxKind.PublicKeyword));
 
         var typeJsonStringEnumMemberConverter =
-            new SchemaTypeReference("JsonStringEnumMemberConverter", jsonConverterNamespace);
+            new ReferenceDefinition("JsonStringEnumMemberConverter", jsonConverterNamespace);
 
         // Adding the string enum converter
         if (type.Type.Is<string>())
             schemaEnum = schemaEnum.AddAttributeLists(
                 SyntaxFactory.AttributeList(
-                    SyntaxFactory.SingletonSeparatedList(TypeJsonConverterAttribute.AsAttributeSyntax(_context)
+                    SyntaxFactory.SingletonSeparatedList(JsonConverterAttribute.AsAttributeSyntax(_context)
                         .WithArgumentList(SyntaxFactory.AttributeArgumentList()
                             .AddArguments(SyntaxFactory.AttributeArgument(
                                 SyntaxFactory.TypeOfExpression(
@@ -172,7 +180,7 @@ public class SchemaCodeGenerator(
             if (value.StringValue is not null)
                 schemaEnumMember = schemaEnumMember.AddAttributeLists(
                     SyntaxFactory.AttributeList(
-                        SyntaxFactory.SingletonSeparatedList(TypeEnumMember
+                        SyntaxFactory.SingletonSeparatedList(EnumMember
                             .AsAttributeSyntax(_context)
                             .WithArgumentList(SyntaxFactory.AttributeArgumentList()
                                 .AddArguments(SyntaxFactory.AttributeArgument(
@@ -202,10 +210,10 @@ public class SchemaCodeGenerator(
     /// <param name="className">The JSON serializer class name.</param>
     /// <param name="ns">The JSON serializer namespace.</param>
     /// <returns></returns>
-    private CompilationUnitSyntax CreateCodeForJsonSerializerContext(IReadOnlyList<ISchemaGeneratedType> types,
+    private CompilationUnitSyntax CreateCodeForJsonSerializerContext(IReadOnlyList<ITypeDefinition> types,
         string className, string ns)
     {
-        _context = new SchemaTypeContext
+        _context = new ContextDefinition
         {
             Namespace = ns,
             Usings = new List<string>(DefaultUsings)
@@ -221,28 +229,31 @@ public class SchemaCodeGenerator(
             .AddModifiers(SyntaxFactory.Token(SyntaxKind.PublicKeyword),
                 SyntaxFactory.Token(SyntaxKind.PartialKeyword));
 
-        var jsonConverters = jsonConverterNames.Select(name => new SchemaTypeReference(name, jsonConverterNamespace));
+        var jsonConverters = jsonConverterNames.Select(name => new ReferenceDefinition(name, jsonConverterNamespace));
 
         // Adding [JsonSourceGenerationOptions]
         contextClass = contextClass.AddAttributeLists(
             SyntaxFactory.AttributeList(
-                SyntaxFactory.SingletonSeparatedList(TypeJsonSourceGenerationOptionsAttribute
+                SyntaxFactory.SingletonSeparatedList(JsonSourceGenerationOptionsAttribute
                     .AsAttributeSyntax(_context)
                     .WithArgumentList(SyntaxFactory.AttributeArgumentList()
                         .AddArguments(
                             // Adding PropertyNamingPolicy = 
                             SyntaxFactory.AttributeArgument(
-                                    SyntaxFactory.NameEquals(nameof(JsonSourceGenerationOptionsAttribute
+                                    SyntaxFactory.NameEquals(nameof(System.Text.Json.Serialization
+                                        .JsonSourceGenerationOptionsAttribute
                                         .PropertyNamingPolicy)), null,
                                     SyntaxFactory.MemberAccessExpression(
                                         SyntaxKind.SimpleMemberAccessExpression,
-                                        TypeJsonKnownNamingPolicy.AsTypeSyntax(_context),
-                                        SyntaxFactory.IdentifierName(nameof(JsonKnownNamingPolicy.CamelCase))
+                                        JsonKnownNamingPolicy.AsTypeSyntax(_context),
+                                        SyntaxFactory.IdentifierName(nameof(System.Text.Json.Serialization
+                                            .JsonKnownNamingPolicy.CamelCase))
                                     ))
                                 .WithLeadingTrivia(SyntaxFactory.CarriageReturnLineFeed),
                             // Adding Converters = [ ... ]
                             SyntaxFactory.AttributeArgument(
-                                    SyntaxFactory.NameEquals(nameof(JsonSourceGenerationOptionsAttribute.Converters)),
+                                    SyntaxFactory.NameEquals(nameof(System.Text.Json.Serialization
+                                        .JsonSourceGenerationOptionsAttribute.Converters)),
                                     null,
                                     SyntaxFactory.CollectionExpression(
                                         SyntaxFactory.SeparatedList<CollectionElementSyntax>(jsonConverters.Select(c =>
@@ -256,7 +267,7 @@ public class SchemaCodeGenerator(
         foreach (var type in types)
             contextClass = contextClass.AddAttributeLists(
                 SyntaxFactory.AttributeList(
-                    SyntaxFactory.SingletonSeparatedList(TypeJsonSerializableAttribute.AsAttributeSyntax(_context)
+                    SyntaxFactory.SingletonSeparatedList(JsonSerializableAttribute.AsAttributeSyntax(_context)
                         .WithArgumentList(SyntaxFactory.AttributeArgumentList()
                             .AddArguments(SyntaxFactory.AttributeArgument(
                                 SyntaxFactory.TypeOfExpression(type.AsTypeSyntax(_context))))))));
@@ -264,7 +275,7 @@ public class SchemaCodeGenerator(
         // Adding parent class
         contextClass =
             contextClass.AddBaseListTypes(
-                SyntaxFactory.SimpleBaseType(TypeJsonSerializerContext.AsTypeSyntax(_context)));
+                SyntaxFactory.SimpleBaseType(JsonSerializerContext.AsTypeSyntax(_context)));
 
 
         contextNamespace = contextNamespace.AddMembers(contextClass);
@@ -307,7 +318,7 @@ public class SchemaCodeGenerator(
     /// </summary>
     /// <param name="type">The class type to generate.</param>
     /// <returns>Returns the whole compilation unit of the class.</returns>
-    private CompilationUnitSyntax CreateCodeFromClass(SchemaClass type)
+    private CompilationUnitSyntax CreateCodeFromClass(ClassDefinition type)
     {
         var unit = SyntaxFactory.CompilationUnit();
 
@@ -320,7 +331,7 @@ public class SchemaCodeGenerator(
         // Adding [Serializable]
         schemaClass = schemaClass.AddAttributeLists(
             SyntaxFactory.AttributeList(
-                SyntaxFactory.SingletonSeparatedList(TypeSerializableAttribute.AsAttributeSyntax(_context))));
+                SyntaxFactory.SingletonSeparatedList(SerializableAttribute.AsAttributeSyntax(_context))));
 
         // Inheritance
         if (type.ParentClassType is not null)
@@ -345,7 +356,7 @@ public class SchemaCodeGenerator(
     /// <param name="property">The property to add.</param>
     /// <returns>Returns the modified class declaration.</returns>
     private ClassDeclarationSyntax AddPropertyFromSchema(ClassDeclarationSyntax schemaClass,
-        SchemaClassProperty property)
+        PropertyDefinition property)
     {
         // Building property header
         var propertyTokens = new List<SyntaxToken>
@@ -387,7 +398,7 @@ public class SchemaCodeGenerator(
             propertyUnit = SyntaxFactory
                 .PropertyDeclaration(property.Type.AsTypeSyntax(_context), $"{property.Name}OrDefault")
                 .AddAttributeLists(SyntaxFactory.AttributeList(
-                    SyntaxFactory.SingletonSeparatedList(TypeJsonIgnoreAttribute.AsAttributeSyntax(_context))))
+                    SyntaxFactory.SingletonSeparatedList(JsonIgnoreAttribute.AsAttributeSyntax(_context))))
                 .AddModifiers(SyntaxFactory.Token(SyntaxKind.PublicKeyword))
                 .WithExpressionBody(SyntaxFactory.ArrowExpressionClause(SyntaxFactory.BinaryExpression(
                     SyntaxKind.CoalesceExpression, SyntaxFactory.IdentifierName(property.Name), defaultExpression)))
@@ -410,14 +421,14 @@ public class SchemaCodeGenerator(
     ///     Gets the expression syntax from the given JSON value.
     /// </summary>
     /// <param name="jsonNode">The JSON value.</param>
-    /// <param name="propertyType">The target property type name.</param>
+    /// <param name="property">The target property type name.</param>
     /// <returns>Returns an expression for this value if possible.</returns>
-    private ExpressionSyntax? GetExpressionSyntaxFromJsonNode(JsonNode? jsonNode, ISchemaType propertyType)
+    private ExpressionSyntax? GetExpressionSyntaxFromJsonNode(JsonNode? jsonNode, IDefinition property)
     {
         if (jsonNode is null) return null;
 
         // Handle enum type
-        if (propertyType is SchemaEnum schemaEnum && jsonNode is JsonValue jsonValue)
+        if (property is EnumDefinition schemaEnum && jsonNode is JsonValue jsonValue)
         {
             jsonValue.TryGetValue<int?>(out var integerValue);
             jsonValue.TryGetValue<string>(out var stringValue);
@@ -439,22 +450,22 @@ public class SchemaCodeGenerator(
             JsonValueKind.True => SyntaxFactory.LiteralExpression(SyntaxKind.TrueLiteralExpression),
             JsonValueKind.String => SyntaxFactory.LiteralExpression(SyntaxKind.StringLiteralExpression,
                 SyntaxFactory.Literal(jsonNode.GetValue<string>())),
-            JsonValueKind.Number when propertyType.Is<float>() => SyntaxFactory.LiteralExpression(
+            JsonValueKind.Number when property.Is<float>() => SyntaxFactory.LiteralExpression(
                 SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal(jsonNode.GetValue<float>())),
             JsonValueKind.Number => SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression,
                 SyntaxFactory.Literal(jsonNode.GetValue<int>())),
-            JsonValueKind.Array when propertyType.Is<Vector2>() && jsonNode.AsArray().Count == 2 => SyntaxFactory
+            JsonValueKind.Array when property.Is<Vector2>() && jsonNode.AsArray().Count == 2 => SyntaxFactory
                 .ImplicitObjectCreationExpression()
-                .WithArgumentList(GetVectorArgumentListFromArray(jsonNode.AsArray(), SchemaType.Single)),
-            JsonValueKind.Array when propertyType.Is<Vector3>() && jsonNode.AsArray().Count == 3 => SyntaxFactory
+                .WithArgumentList(GetVectorArgumentListFromArray(jsonNode.AsArray(), Definition.Single)),
+            JsonValueKind.Array when property.Is<Vector3>() && jsonNode.AsArray().Count == 3 => SyntaxFactory
                 .ImplicitObjectCreationExpression()
-                .WithArgumentList(GetVectorArgumentListFromArray(jsonNode.AsArray(), SchemaType.Single)),
-            JsonValueKind.Array when (propertyType.Is<Vector4>() || propertyType.Is<Quaternion>()) &&
+                .WithArgumentList(GetVectorArgumentListFromArray(jsonNode.AsArray(), Definition.Single)),
+            JsonValueKind.Array when (property.Is<Vector4>() || property.Is<Quaternion>()) &&
                                      jsonNode.AsArray().Count == 4 => SyntaxFactory.ImplicitObjectCreationExpression()
-                .WithArgumentList(GetVectorArgumentListFromArray(jsonNode.AsArray(), SchemaType.Single)),
-            JsonValueKind.Array when propertyType.Is<Matrix4x4>() && jsonNode.AsArray().Count == 16 => SyntaxFactory
+                .WithArgumentList(GetVectorArgumentListFromArray(jsonNode.AsArray(), Definition.Single)),
+            JsonValueKind.Array when property.Is<Matrix4x4>() && jsonNode.AsArray().Count == 16 => SyntaxFactory
                 .ImplicitObjectCreationExpression()
-                .WithArgumentList(GetVectorArgumentListFromArray(jsonNode.AsArray(), SchemaType.Single)),
+                .WithArgumentList(GetVectorArgumentListFromArray(jsonNode.AsArray(), Definition.Single)),
             _ => null
         };
     }
@@ -463,16 +474,16 @@ public class SchemaCodeGenerator(
     ///     Creates an argument list from the given JSON value.
     /// </summary>
     /// <param name="jsonArray">The JSON values.</param>
-    /// <param name="propertyType">The target property type for all values.</param>
+    /// <param name="property">The target property type for all values.</param>
     /// <returns>Returns the argument list.</returns>
-    private ArgumentListSyntax GetVectorArgumentListFromArray(JsonArray jsonArray, ISchemaType propertyType)
+    private ArgumentListSyntax GetVectorArgumentListFromArray(JsonArray jsonArray, IDefinition property)
     {
         var argumentList = SyntaxFactory.ArgumentList();
 
         foreach (var jsonNode in jsonArray)
             argumentList =
                 argumentList.AddArguments(
-                    SyntaxFactory.Argument(GetExpressionSyntaxFromJsonNode(jsonNode!, propertyType)!));
+                    SyntaxFactory.Argument(GetExpressionSyntaxFromJsonNode(jsonNode!, property)!));
 
         return argumentList;
     }

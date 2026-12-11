@@ -1,19 +1,19 @@
-namespace glTFNet.Generator.Schema;
+namespace glTFNet.Generator.JsonSchema;
 
 /// <summary>
-///     Allows to reference a <see cref="JsonSchema" /> with additional context, like class name of namespace.
+///     Allows to reference a <see cref="JsonSchema.Schema" /> with additional context, like class name of namespace.
 /// </summary>
-public struct JsonSchemaContext
+public struct SchemaContext
 {
     /// <summary>
     ///     Gets the references schema.
     /// </summary>
-    public required JsonSchema? Schema { get; set; }
+    public required Schema? Schema { get; set; }
 
     /// <summary>
     ///     Gets the last root schema where the definitions are loaded from.
     /// </summary>
-    public required JsonSchema? Root { get; set; }
+    public required Schema? Root { get; set; }
 
     /// <summary>
     ///     Gets the original referenced name.
@@ -49,7 +49,7 @@ public struct JsonSchemaContext
     /// </summary>
     /// <param name="refName">The reference name to set.</param>
     /// <returns>Returns a new context.</returns>
-    public JsonSchemaContext WithRefName(string refName)
+    public SchemaContext WithRefName(string refName)
     {
         var context = this;
         context.RefName = refName;
@@ -61,7 +61,7 @@ public struct JsonSchemaContext
     /// </summary>
     /// <param name="className">The class name to set.</param>
     /// <returns>Returns a new context.</returns>
-    public JsonSchemaContext WithClassName(string className)
+    public SchemaContext WithClassName(string className)
     {
         var context = this;
         context.ClassName = className;
@@ -74,7 +74,7 @@ public struct JsonSchemaContext
     /// </summary>
     /// <param name="ns">The namespace to set.</param>
     /// <returns>Returns a new context.</returns>
-    public JsonSchemaContext WithNamespace(string ns)
+    public SchemaContext WithNamespace(string ns)
     {
         var context = this;
         context.Namespace = ns;
@@ -86,7 +86,7 @@ public struct JsonSchemaContext
     /// </summary>
     /// <param name="schema">The sub schema.</param>
     /// <returns>Returns a new context.</returns>
-    public JsonSchemaContext SubSchema(JsonSchema? schema)
+    public SchemaContext SubSchema(Schema? schema)
     {
         var context = this;
         context.Schema = schema;
@@ -100,7 +100,7 @@ public struct JsonSchemaContext
     /// <param name="propertySchema">The property schema.</param>
     /// <param name="propertyName">The property name.</param>
     /// <returns>Returns a new context.</returns>
-    public JsonSchemaContext Property(JsonSchema? propertySchema, string propertyName)
+    public SchemaContext Property(Schema? propertySchema, string propertyName)
     {
         var context = this;
         context.Schema = propertySchema;
@@ -115,9 +115,9 @@ public struct JsonSchemaContext
     /// </summary>
     /// <param name="schema">The schema.</param>
     /// <returns>Returns the schema context.</returns>
-    public static JsonSchemaContext From(JsonSchema? schema)
+    public static SchemaContext From(Schema? schema)
     {
-        return new JsonSchemaContext
+        return new SchemaContext
         {
             Schema = schema,
             Root = schema

@@ -1,9 +1,9 @@
-namespace glTFNet.Generator.Types;
+namespace glTFNet.Generator.Definitions;
 
 /// <summary>
 ///     Defines the schema type's namespace and usings.
 /// </summary>
-public class SchemaTypeContext
+public class ContextDefinition
 {
     /// <summary>
     ///     Gets the namespaces for the current file.
@@ -18,7 +18,7 @@ public class SchemaTypeContext
     /// <summary>
     ///     Gets an empty type context.
     /// </summary>
-    public static SchemaTypeContext Empty { get; } = new() { Namespace = "" };
+    public static ContextDefinition Empty { get; } = new() { Namespace = "" };
 
     /// <summary>
     ///     Checks if the given namespace is known in the current context.

@@ -1,15 +1,18 @@
 using System.Text.Json;
 
-namespace glTFNet.Generator.Schema;
+namespace glTFNet.Generator.JsonSchema;
 
-public static class JsonSchemaLoader
+/// <summary>
+///     A helper class to load a <see cref="Schema"/> from file.
+/// </summary>
+public static class SchemaLoader
 {
     /// <summary>
     ///     Loads a JSON schema from the given file path.
     /// </summary>
     /// <param name="path">The file path to the JSON schema.</param>
     /// <returns>Returns the loaded schema.</returns>
-    public static async Task<JsonSchema> Load(string path)
+    public static async Task<Schema> Load(string path)
     {
         await using var fileStream = File.OpenRead(path);
         var schema = await Load(fileStream);
@@ -21,9 +24,9 @@ public static class JsonSchemaLoader
     /// </summary>
     /// <param name="stream">The stream to the JSON schema.</param>
     /// <returns>Returns the loaded schema.</returns>
-    public static async Task<JsonSchema> Load(Stream stream)
+    public static async Task<Schema> Load(Stream stream)
     {
-        var schema = await JsonSerializer.DeserializeAsync(stream, JsonSchemaSerializerContext.Default.JsonSchema);
+        var schema = await JsonSerializer.DeserializeAsync(stream, SchemaSerializerContext.Default.Schema);
         if (schema is null) throw new Exception("Failed to deserialize schema. Schema is null!");
 
         return schema;

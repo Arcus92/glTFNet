@@ -1,9 +1,9 @@
-namespace glTFNet.Generator.Types;
+namespace glTFNet.Generator.Definitions;
 
 /// <summary>
 ///     A reference to a native C# type.
 /// </summary>
-public class SchemaTypeNative(Type type) : ISchemaType
+public class NativeTypeDefinition(Type type) : IDefinition
 {
     /// <summary>
     ///     Gets the internal type.
@@ -11,7 +11,7 @@ public class SchemaTypeNative(Type type) : ISchemaType
     public Type Type { get; } = type;
 
     /// <inheritdoc />
-    public string GetName(SchemaTypeContext context)
+    public string GetName(ContextDefinition context)
     {
         // Handle short names
         if (Type == typeof(int)) return "int";

@@ -1,11 +1,11 @@
 using System.Text.Json.Nodes;
 
-namespace glTFNet.Generator.Types;
+namespace glTFNet.Generator.Definitions;
 
 /// <summary>
-///     Defines a property of a <see cref="SchemaClass" />.
+///     Defines a property of a <see cref="ClassDefinition" />.
 /// </summary>
-public class SchemaClassProperty
+public class PropertyDefinition
 {
     /// <summary>
     ///     Gets the property name.
@@ -15,7 +15,7 @@ public class SchemaClassProperty
     /// <summary>
     ///     Gets the property type.
     /// </summary>
-    public required ISchemaType Type { get; init; }
+    public required IDefinition Type { get; init; }
 
     /// <summary>
     ///     Gets the description.

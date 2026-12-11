@@ -1,9 +1,9 @@
-namespace glTFNet.Generator.Types;
+namespace glTFNet.Generator.Definitions;
 
 /// <summary>
-///     Defines a class from a JSON schema.
+///     Defines an enum from the JSON schema.
 /// </summary>
-public class SchemaClass : ISchemaGeneratedType
+public class EnumDefinition : ITypeDefinition
 {
     /// <summary>
     ///     Gets the description.
@@ -11,17 +11,17 @@ public class SchemaClass : ISchemaGeneratedType
     public string? Description { get; init; }
 
     /// <summary>
-    ///     Gets the parent class.
+    ///     Gets the enum type. Only string or integer are supported.
     /// </summary>
-    public ISchemaType? ParentClassType { get; init; }
+    public required IDefinition Type { get; init; }
 
     /// <summary>
-    ///     Gets the properties in this class.
+    ///     Gets the enum values.
     /// </summary>
-    public List<SchemaClassProperty> Properties { get; init; } = [];
+    public List<EnumValueDefinition> Values { get; init; } = [];
 
     /// <summary>
-    ///     Gets the class type name.
+    ///     Gets the enum name.
     /// </summary>
     public required string Name { get; init; }
 
@@ -31,7 +31,7 @@ public class SchemaClass : ISchemaGeneratedType
     public required string Namespace { get; init; }
 
     /// <inheritdoc />
-    public string GetName(SchemaTypeContext context)
+    public string GetName(ContextDefinition context)
     {
         if (context.Contains(Namespace))
             return Name;
