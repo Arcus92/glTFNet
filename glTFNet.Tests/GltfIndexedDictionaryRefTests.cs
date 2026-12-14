@@ -65,11 +65,11 @@ public class GltfIndexedDictionaryRefTests
         var enumerator = ((IEnumerable)list).GetEnumerator();
         using var enumerator1 = enumerator as IDisposable;
         Assert.IsTrue(enumerator.MoveNext());
-        Assert.AreEqual("#1", ((KeyValuePair<string, GltfRef<string>>)enumerator.Current).Key);
-        Assert.AreEqual("item #1", ((KeyValuePair<string, GltfRef<string>>)enumerator.Current).Value.Data);
+        Assert.AreEqual("#1", ((KeyValuePair<string, GltfIndexedRef<string>>)enumerator.Current).Key);
+        Assert.AreEqual("item #1", ((KeyValuePair<string, GltfIndexedRef<string>>)enumerator.Current).Value.Data);
         Assert.IsTrue(enumerator.MoveNext());
-        Assert.AreEqual("#3", ((KeyValuePair<string, GltfRef<string>>)enumerator.Current).Key);
-        Assert.AreEqual("item #3", ((KeyValuePair<string, GltfRef<string>>)enumerator.Current).Value.Data);
+        Assert.AreEqual("#3", ((KeyValuePair<string, GltfIndexedRef<string>>)enumerator.Current).Key);
+        Assert.AreEqual("item #3", ((KeyValuePair<string, GltfIndexedRef<string>>)enumerator.Current).Value.Data);
         Assert.IsFalse(enumerator.MoveNext());
     }
 

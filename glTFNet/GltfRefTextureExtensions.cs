@@ -14,7 +14,7 @@ public static class GltfRefTextureExtensions
     /// </summary>
     /// <param name="instance">The glTF texture reference.</param>
     /// <value>Returns the source image.</value>
-    public static GltfRef<Image>? Source(this GltfRef<Texture> instance)
+    public static GltfIndexedRef<Image>? Source(this GltfIndexedRef<Texture> instance)
     {
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.Source.HasValue || root.Images is null) return null;
@@ -28,7 +28,7 @@ public static class GltfRefTextureExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the image if found.</param>
     /// <returns>Returns true, if the image was found.</returns>
-    public static bool TryGetSource(this GltfRef<Texture> instance, out GltfRef<Image> result)
+    public static bool TryGetSource(this GltfIndexedRef<Texture> instance, out GltfIndexedRef<Image> result)
     {
         return instance.Source().TryGetValue(out result);
     }
@@ -38,7 +38,7 @@ public static class GltfRefTextureExtensions
     /// </summary>
     /// <param name="instance">The glTF texture reference.</param>
     /// <value>Returns the sampler.</value>
-    public static GltfRef<Sampler>? Sampler(this GltfRef<Texture> instance)
+    public static GltfIndexedRef<Sampler>? Sampler(this GltfIndexedRef<Texture> instance)
     {
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.Sampler.HasValue || root.Samplers is null) return null;
@@ -52,7 +52,7 @@ public static class GltfRefTextureExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the sampler if found.</param>
     /// <returns>Returns true, if the sampler was found.</returns>
-    public static bool TryGetSampler(this GltfRef<Texture> instance, out GltfRef<Sampler> result)
+    public static bool TryGetSampler(this GltfIndexedRef<Texture> instance, out GltfIndexedRef<Sampler> result)
     {
         return instance.Sampler().TryGetValue(out result);
     }

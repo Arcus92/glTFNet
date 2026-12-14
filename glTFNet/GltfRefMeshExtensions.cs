@@ -14,7 +14,7 @@ public static class GltfRefMeshExtensions
     /// </summary>
     /// <param name="instance">The glTF mesh reference.</param>
     /// <value>Returns the primitives.</value>
-    public static GltfListRef<MeshPrimitive> Primitives(this GltfRef<Mesh> instance)
+    public static GltfListRef<MeshPrimitive> Primitives(this GltfIndexedRef<Mesh> instance)
     {
         return instance.Context.RefList(instance.Data.Primitives);
     }

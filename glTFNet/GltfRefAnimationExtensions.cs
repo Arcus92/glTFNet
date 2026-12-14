@@ -13,7 +13,7 @@ public static class GltfRefAnimationExtensions
     ///     Gets all channels from this animation.
     /// </summary>
     /// <param name="instance">The glTF animation reference.</param>
-    public static GltfListRef<AnimationChannel> Channels(this GltfRef<Animation> instance)
+    public static GltfListRef<AnimationChannel> Channels(this GltfIndexedRef<Animation> instance)
     {
         var context = instance.NewContext();
         
@@ -24,7 +24,7 @@ public static class GltfRefAnimationExtensions
     ///     Gets all samplers from this animation.
     /// </summary>
     /// <param name="instance">The glTF animation reference.</param>
-    public static GltfListRef<AnimationSampler> Samplers(this GltfRef<Animation> instance)
+    public static GltfListRef<AnimationSampler> Samplers(this GltfIndexedRef<Animation> instance)
     {
         return instance.Data.Samplers is null ? GltfListRef<AnimationSampler>.Empty : instance.Context.RefList(instance.Data.Samplers);
     }

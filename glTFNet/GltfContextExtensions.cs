@@ -27,13 +27,10 @@ internal static class GltfContextExtensions
     /// <param name="index">The list index to reference from.</param>
     /// <typeparam name="TNew">The glTF instance type.</typeparam>
     /// <returns>Returns the referenced glTF model.</returns>
-    public static GltfRef<TNew> Ref<TNew>(this IGltfContext context, IList<TNew> source, int index)
+    public static GltfIndexedRef<TNew> Ref<TNew>(this IGltfContext context, IList<TNew> source, int index)
     {
         var instance = source[index];
-        return new GltfRef<TNew>(context, instance)
-        {
-            Index = index
-        };
+        return new GltfIndexedRef<TNew>(context, instance, index);
     }
 
     /// <summary>

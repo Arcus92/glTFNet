@@ -79,8 +79,7 @@ public class GltfRefTests
 
         var item = gltf.Asset();
         Assert.IsTrue(item.HasValue);
-        Assert.AreEqual(-1, item!.Value.Index);
-        Assert.AreEqual("2.0", item.Value.Data.Version);
+        Assert.AreEqual("2.0", item!.Value.Data.Version);
     }
 
     [TestMethod]

@@ -13,17 +13,14 @@ namespace glTFNet;
 /// <typeparam name="T">The glTF model type.</typeparam>
 [PublicAPI]
 public readonly struct GltfIndexedListRef<T>(IGltfContext context, IList<T> source, IList<int> indices)
-    : IReadOnlyList<GltfRef<T>>
+    : IReadOnlyList<GltfIndexedRef<T>>
 {
     /// <inheritdoc />
-    public IEnumerator<GltfRef<T>> GetEnumerator()
+    public IEnumerator<GltfIndexedRef<T>> GetEnumerator()
     {
         var context1 = context;
         var list1 = source;
-        return indices.Select(index => new GltfRef<T>(context1, list1[index])
-        {
-            Index = index
-        }).GetEnumerator();
+        return indices.Select(index => new GltfIndexedRef<T>(context1, list1[index], index)).GetEnumerator();
     }
 
     /// <inheritdoc />
@@ -36,12 +33,12 @@ public readonly struct GltfIndexedListRef<T>(IGltfContext context, IList<T> sour
     public int Count => indices.Count;
 
     /// <inheritdoc />
-    public GltfRef<T> this[int index]
+    public GltfIndexedRef<T> this[int index]
     {
         get
         {
             var listIndex = indices[index];
-            return new GltfRef<T>(context, source[listIndex]) { Index = listIndex };
+            return new GltfIndexedRef<T>(context, source[listIndex], listIndex);
         }
     }
 

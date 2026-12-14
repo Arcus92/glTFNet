@@ -16,16 +16,16 @@ namespace glTFNet;
 public readonly struct GltfIndexedDictionaryRef<TKey, T>(
     IGltfContext context,
     IList<T> source,
-    IDictionary<TKey, int> dictionary) : IReadOnlyDictionary<TKey, GltfRef<T>> where TKey : notnull
+    IDictionary<TKey, int> dictionary) : IReadOnlyDictionary<TKey, GltfIndexedRef<T>> where TKey : notnull
 {
     /// <inheritdoc />
-    public IEnumerator<KeyValuePair<TKey, GltfRef<T>>> GetEnumerator()
+    public IEnumerator<KeyValuePair<TKey, GltfIndexedRef<T>>> GetEnumerator()
     {
         var list1 = source;
         var context1 = context;
         return dictionary.Select(kvp =>
-            new KeyValuePair<TKey, GltfRef<T>>(kvp.Key,
-                new GltfRef<T>(context1, list1[kvp.Value]) { Index = kvp.Value })).GetEnumerator();
+            new KeyValuePair<TKey, GltfIndexedRef<T>>(kvp.Key,
+                new GltfIndexedRef<T>(context1, list1[kvp.Value], kvp.Value))).GetEnumerator();
     }
 
     /// <inheritdoc />
@@ -44,7 +44,7 @@ public readonly struct GltfIndexedDictionaryRef<TKey, T>(
     }
 
     /// <inheritdoc />
-    public bool TryGetValue(TKey key, out GltfRef<T> value)
+    public bool TryGetValue(TKey key, out GltfIndexedRef<T> value)
     {
         if (!dictionary.TryGetValue(key, out var index))
         {
@@ -52,17 +52,17 @@ public readonly struct GltfIndexedDictionaryRef<TKey, T>(
             return false;
         }
 
-        value = new GltfRef<T>(context, source[index]) { Index = index };
+        value = new GltfIndexedRef<T>(context, source[index], index);
         return true;
     }
 
     /// <inheritdoc />
-    public GltfRef<T> this[TKey key]
+    public GltfIndexedRef<T> this[TKey key]
     {
         get
         {
             var index = dictionary[key];
-            return new GltfRef<T>(context, source[index]) { Index = index };
+            return new GltfIndexedRef<T>(context, source[index], index);
         }
     }
 
@@ -70,13 +70,13 @@ public readonly struct GltfIndexedDictionaryRef<TKey, T>(
     public IEnumerable<TKey> Keys => dictionary.Keys;
 
     /// <inheritdoc />
-    public IEnumerable<GltfRef<T>> Values
+    public IEnumerable<GltfIndexedRef<T>> Values
     {
         get
         {
             var list1 = source;
             var context1 = context;
-            return dictionary.Values.Select(index => new GltfRef<T>(context1, list1[index]) { Index = index });
+            return dictionary.Values.Select(index => new GltfIndexedRef<T>(context1, list1[index], index));
         }
     }
 

@@ -11,13 +11,13 @@ namespace glTFNet;
 /// <param name="source">The glTF list items.</param>
 /// <typeparam name="T">The glTF model type.</typeparam>
 [PublicAPI]
-public readonly struct GltfListRef<T>(IGltfContext context, IList<T> source) : IReadOnlyList<GltfRef<T>>
+public readonly struct GltfListRef<T>(IGltfContext context, IList<T> source) : IReadOnlyList<GltfIndexedRef<T>>
 {
     /// <inheritdoc />
-    public IEnumerator<GltfRef<T>> GetEnumerator()
+    public IEnumerator<GltfIndexedRef<T>> GetEnumerator()
     {
         var context1 = context;
-        return source.Select((item, i) => new GltfRef<T>(context1, item) { Index = i }).GetEnumerator();
+        return source.Select((item, index) => new GltfIndexedRef<T>(context1, item, index)).GetEnumerator();
     }
 
     /// <inheritdoc />
@@ -30,7 +30,7 @@ public readonly struct GltfListRef<T>(IGltfContext context, IList<T> source) : I
     public int Count => source.Count;
 
     /// <inheritdoc />
-    public GltfRef<T> this[int index] => new(context, source[index]) { Index = index };
+    public GltfIndexedRef<T> this[int index] => new(context, source[index], index);
 
     /// <summary>
     ///     Gets an empty list reference.

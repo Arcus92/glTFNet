@@ -14,7 +14,7 @@ public static class GltfRefSceneExtensions
     /// </summary>
     /// <param name="instance">The glTF scene reference.</param>
     /// <value>Returns the scene nodes.</value>
-    public static GltfIndexedListRef<Node> Nodes(this GltfRef<Scene> instance)
+    public static GltfIndexedListRef<Node> Nodes(this GltfIndexedRef<Scene> instance)
     {
         var root = instance.Context.Parent<Gltf>();
         if (instance.Data.Nodes is null || root.Nodes is null) return GltfIndexedListRef<Node>.Empty;

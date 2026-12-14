@@ -24,7 +24,7 @@ public static class GltfRefGltfExtensions
     /// </summary>
     /// <param name="instance">The glTF reference.</param>
     /// <value>Returns the scene if found.</value>
-    public static GltfRef<Scene>? Scene(this GltfRef<Gltf> instance)
+    public static GltfIndexedRef<Scene>? Scene(this GltfRef<Gltf> instance)
     {
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.Scene.HasValue || root.Scenes is null) return null;
@@ -38,7 +38,7 @@ public static class GltfRefGltfExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the scene if found.</param>
     /// <returns>Returns true, if the scene was found.</returns>
-    public static bool TryGetScene(this GltfRef<Gltf> instance, out GltfRef<Scene> result)
+    public static bool TryGetScene(this GltfRef<Gltf> instance, out GltfIndexedRef<Scene> result)
     {
         return instance.Scene().TryGetValue(out result);
     }

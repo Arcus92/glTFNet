@@ -14,7 +14,7 @@ public static class GltfRefNodeExtensions
     /// </summary>
     /// <param name="instance">The glTF node reference.</param>
     /// <value>Returns the child nodes.</value>
-    public static GltfIndexedListRef<Node> Children(this GltfRef<Node> instance)
+    public static GltfIndexedListRef<Node> Children(this GltfIndexedRef<Node> instance)
     {
         var root = instance.Context.Parent<Gltf>();
         if (instance.Data.Children is null || root.Nodes is null) return GltfIndexedListRef<Node>.Empty;
@@ -27,7 +27,7 @@ public static class GltfRefNodeExtensions
     /// </summary>
     /// <param name="instance">The glTF node reference.</param>
     /// <value>Returns the mesh.</value>
-    public static GltfRef<Mesh>? Mesh(this GltfRef<Node> instance)
+    public static GltfIndexedRef<Mesh>? Mesh(this GltfIndexedRef<Node> instance)
     {
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.Mesh.HasValue || root.Meshes is null) return null;
@@ -41,7 +41,7 @@ public static class GltfRefNodeExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the mesh if found.</param>
     /// <returns>Returns true, if the mesh was found.</returns>
-    public static bool TryGetMesh(this GltfRef<Node> instance, out GltfRef<Mesh> result)
+    public static bool TryGetMesh(this GltfIndexedRef<Node> instance, out GltfIndexedRef<Mesh> result)
     {
         return instance.Mesh().TryGetValue(out result);
     }
@@ -51,7 +51,7 @@ public static class GltfRefNodeExtensions
     /// </summary>
     /// <param name="instance">The glTF node reference.</param>
     /// <value>Returns the camera.</value>
-    public static GltfRef<Camera>? Camera(this GltfRef<Node> instance)
+    public static GltfIndexedRef<Camera>? Camera(this GltfIndexedRef<Node> instance)
     {
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.Camera.HasValue || root.Cameras is null) return null;
@@ -65,7 +65,7 @@ public static class GltfRefNodeExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the camera if found.</param>
     /// <returns>Returns true, if the camera was found.</returns>
-    public static bool TryGetCamera(this GltfRef<Node> instance, out GltfRef<Camera> result)
+    public static bool TryGetCamera(this GltfIndexedRef<Node> instance, out GltfIndexedRef<Camera> result)
     {
         return instance.Camera().TryGetValue(out result);
     }

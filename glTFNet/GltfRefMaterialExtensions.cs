@@ -14,7 +14,7 @@ public static class GltfRefMaterialExtensions
     /// </summary>
     /// <param name="instance">The glTF material reference.</param>
     /// <value>Returns the pbr material properties.</value>
-    public static GltfRef<MaterialPbrMetallicRoughness>? PbrMetallicRoughness(this GltfRef<Material> instance)
+    public static GltfRef<MaterialPbrMetallicRoughness>? PbrMetallicRoughness(this GltfIndexedRef<Material> instance)
     {
         if (instance.Data.PbrMetallicRoughness is null) return null;
 
@@ -27,7 +27,7 @@ public static class GltfRefMaterialExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the texture info if found.</param>
     /// <returns>Returns true, if the texture info was found.</returns>
-    public static bool TryGetPbrMetallicRoughness(this GltfRef<Material> instance,
+    public static bool TryGetPbrMetallicRoughness(this GltfIndexedRef<Material> instance,
         out GltfRef<MaterialPbrMetallicRoughness> result)
     {
         return instance.PbrMetallicRoughness().TryGetValue(out result);
@@ -38,7 +38,7 @@ public static class GltfRefMaterialExtensions
     /// </summary>
     /// <param name="instance">The glTF material reference.</param>
     /// <value>Returns the texture info.</value>
-    public static GltfRef<MaterialNormalTextureInfo>? NormalTexture(this GltfRef<Material> instance)
+    public static GltfRef<MaterialNormalTextureInfo>? NormalTexture(this GltfIndexedRef<Material> instance)
     {
         if (instance.Data.NormalTexture is null) return null;
 
@@ -51,7 +51,8 @@ public static class GltfRefMaterialExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the texture info if found.</param>
     /// <returns>Returns true, if the texture info was found.</returns>
-    public static bool TryGetNormalTexture(this GltfRef<Material> instance, out GltfRef<MaterialNormalTextureInfo> result)
+    public static bool TryGetNormalTexture(this GltfIndexedRef<Material> instance,
+        out GltfRef<MaterialNormalTextureInfo> result)
     {
         return instance.NormalTexture().TryGetValue(out result);
     }
@@ -61,7 +62,7 @@ public static class GltfRefMaterialExtensions
     /// </summary>
     /// <param name="instance">The glTF material reference.</param>
     /// <value>Returns the texture info.</value>
-    public static GltfRef<MaterialOcclusionTextureInfo>? OcclusionTexture(this GltfRef<Material> instance)
+    public static GltfRef<MaterialOcclusionTextureInfo>? OcclusionTexture(this GltfIndexedRef<Material> instance)
     {
         if (instance.Data.OcclusionTexture is null) return null;
 
@@ -74,7 +75,7 @@ public static class GltfRefMaterialExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the texture info if found.</param>
     /// <returns>Returns true, if the texture info was found.</returns>
-    public static bool TryGetOcclusionTexture(this GltfRef<Material> instance,
+    public static bool TryGetOcclusionTexture(this GltfIndexedRef<Material> instance,
         out GltfRef<MaterialOcclusionTextureInfo> result)
     {
         return instance.OcclusionTexture().TryGetValue(out result);
@@ -85,7 +86,7 @@ public static class GltfRefMaterialExtensions
     /// </summary>
     /// <param name="instance">The glTF material reference.</param>
     /// <value>Returns the texture info.</value>
-    public static GltfRef<MaterialTextureInfo>? EmissiveTexture(this GltfRef<Material> instance)
+    public static GltfRef<MaterialTextureInfo>? EmissiveTexture(this GltfIndexedRef<Material> instance)
     {
         if (instance.Data.EmissiveTexture is null) return null;
 
@@ -98,7 +99,8 @@ public static class GltfRefMaterialExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the texture info if found.</param>
     /// <returns>Returns true, if the texture info was found.</returns>
-    public static bool TryGetEmissiveTexture(this GltfRef<Material> instance, out GltfRef<MaterialTextureInfo> result)
+    public static bool TryGetEmissiveTexture(this GltfIndexedRef<Material> instance,
+        out GltfRef<MaterialTextureInfo> result)
     {
         return instance.EmissiveTexture().TryGetValue(out result);
     }

@@ -14,7 +14,7 @@ public static class GltfRefAnimationChannelExtensions
     /// </summary>
     /// <param name="instance">The glTF animation channel reference.</param>
     /// <value>Returns the animation sampler.</value>
-    public static GltfRef<AnimationSampler>? Sampler(this GltfRef<AnimationChannel> instance)
+    public static GltfIndexedRef<AnimationSampler>? Sampler(this GltfIndexedRef<AnimationChannel> instance)
     {
         var animation = instance.Context.Parent<Animation>();
 
@@ -27,7 +27,8 @@ public static class GltfRefAnimationChannelExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the animation sampler if found.</param>
     /// <returns>Returns true, if the animation sampler was found.</returns>
-    public static bool TryGetSampler(this GltfRef<AnimationChannel> instance, out GltfRef<AnimationSampler> result)
+    public static bool TryGetSampler(this GltfIndexedRef<AnimationChannel> instance,
+        out GltfIndexedRef<AnimationSampler> result)
     {
         return instance.Sampler().TryGetValue(out result);
     }

@@ -15,7 +15,7 @@ public static class GltfRefImageExtensions
     /// </summary>
     /// <param name="instance">The glTF image reference.</param>
     /// <value>Returns the buffer view.</value>
-    public static GltfRef<BufferView>? BufferView(this GltfRef<Image> instance)
+    public static GltfIndexedRef<BufferView>? BufferView(this GltfIndexedRef<Image> instance)
     {
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.BufferView.HasValue || root.BufferViews is null) return null;
@@ -29,7 +29,7 @@ public static class GltfRefImageExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the buffer view if found.</param>
     /// <returns>Returns true, if the buffer view was found.</returns>
-    public static bool TryGetBufferView(this GltfRef<Image> instance, out GltfRef<BufferView> result)
+    public static bool TryGetBufferView(this GltfIndexedRef<Image> instance, out GltfIndexedRef<BufferView> result)
     {
         return instance.BufferView().TryGetValue(out result);
     }
@@ -39,7 +39,7 @@ public static class GltfRefImageExtensions
     /// </summary>
     /// <param name="instance">The glTF image reference.</param>
     /// <returns>Returns the image stream.</returns>
-    public static async Task<Stream> OpenAsync(this GltfRef<Image> instance)
+    public static async Task<Stream> OpenAsync(this GltfIndexedRef<Image> instance)
     {
         // Load from buffer
         if (instance.BufferView().TryGetValue(out var bufferView))

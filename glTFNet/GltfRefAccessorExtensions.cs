@@ -14,7 +14,7 @@ public static class GltfRefAccessorExtensions
     /// </summary>
     /// <param name="instance">The glTF accessor reference.</param>
     /// <value>Returns the buffer view.</value>
-    public static GltfRef<BufferView>? BufferView(this GltfRef<Accessor> instance)
+    public static GltfIndexedRef<BufferView>? BufferView(this GltfIndexedRef<Accessor> instance)
     {
         var root = instance.Context.Parent<Gltf>();
         if (!instance.Data.BufferView.HasValue || root.BufferViews is null) return null;
@@ -28,7 +28,7 @@ public static class GltfRefAccessorExtensions
     /// <param name="instance">The glTF reference.</param>
     /// <param name="result">Returns the buffer view if found.</param>
     /// <returns>Returns true, if the buffer view was found.</returns>
-    public static bool TryGetBufferView(this GltfRef<Accessor> instance, out GltfRef<BufferView> result)
+    public static bool TryGetBufferView(this GltfIndexedRef<Accessor> instance, out GltfIndexedRef<BufferView> result)
     {
         return instance.BufferView().TryGetValue(out result);
     }
@@ -43,7 +43,7 @@ public static class GltfRefAccessorExtensions
     ///     You can use <see cref="Read{T}" /> to pass a custom struct with the given length to bypass this limitation.
     /// </remarks>
     /// <returns>Returns the data.</returns>
-    public static async Task<Array?> Read(this GltfRef<Accessor> instance)
+    public static async Task<Array?> Read(this GltfIndexedRef<Accessor> instance)
     {
         var bufferView = instance.BufferView();
         if (!bufferView.HasValue) return null;
@@ -62,7 +62,7 @@ public static class GltfRefAccessorExtensions
     /// </remarks>
     /// <typeparam name="T">The component type to read.</typeparam>
     /// <returns>Returns the data.</returns>
-    public static async Task<T[]?> Read<T>(this GltfRef<Accessor> instance) where T : struct
+    public static async Task<T[]?> Read<T>(this GltfIndexedRef<Accessor> instance) where T : struct
     {
         var bufferView = instance.BufferView();
         if (!bufferView.HasValue) return null;

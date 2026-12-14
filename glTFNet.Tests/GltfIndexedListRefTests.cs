@@ -57,9 +57,9 @@ public class GltfIndexedListRefTests
         var enumerator = ((IEnumerable)list).GetEnumerator();
         using var enumerator1 = enumerator as IDisposable;
         Assert.IsTrue(enumerator.MoveNext());
-        Assert.AreEqual("item #1", ((GltfRef<string>)enumerator.Current).Data);
+        Assert.AreEqual("item #1", ((GltfIndexedRef<string>)enumerator.Current).Data);
         Assert.IsTrue(enumerator.MoveNext());
-        Assert.AreEqual("item #3", ((GltfRef<string>)enumerator.Current).Data);
+        Assert.AreEqual("item #3", ((GltfIndexedRef<string>)enumerator.Current).Data);
         Assert.IsFalse(enumerator.MoveNext());
     }
 }

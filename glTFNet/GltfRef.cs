@@ -20,11 +20,6 @@ public readonly struct GltfRef<T>(IGltfContext context, T data)
     public T Data { get; } = data;
 
     /// <summary>
-    ///     Gets the index of this reference in the array of the root glTF instance. This can be used as unique id.
-    /// </summary>
-    public int Index { get; init; } = -1;
-
-    /// <summary>
     ///     Gets the glTF context.
     /// </summary>
     internal IGltfContext Context { get; } = context;
