@@ -31,8 +31,8 @@ foreach (var node in scene.Nodes())
         if (!meshPrimitive.TryGetAttribute("POSITION", out var positionAccessor)) continue;
         
         // Lazy-loading the data from the gbl file
-        var indices = await indicesAccessor.Read();
-        var positions = await positionAccessor.Read();
+        var indices = await indicesAccessor.ReadAsync();
+        var positions = await positionAccessor.ReadAsync();
         
         // ...
     }

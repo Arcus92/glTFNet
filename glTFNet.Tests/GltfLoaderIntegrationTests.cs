@@ -19,7 +19,7 @@ public class GltfLoaderIntegrationTests
         // Verify access to the first mesh data
         var mesh = gltf.Meshes()[0];
         var meshPrimitive = mesh.Primitives()[0];
-        var indices = await meshPrimitive.Indices()!.Value.Read();
+        var indices = await meshPrimitive.Indices()!.Value.ReadAsync();
         Assert.IsNotNull(indices);
         Assert.HasCount(2046, indices);
         Assert.IsInstanceOfType<ushort[]>(indices);
@@ -39,7 +39,7 @@ public class GltfLoaderIntegrationTests
         // Verify access to the first mesh data
         var mesh = gltf.Meshes()[0];
         var meshPrimitive = mesh.Primitives()[0];
-        var indices = await meshPrimitive.Indices()!.Value.Read();
+        var indices = await meshPrimitive.Indices()!.Value.ReadAsync();
         Assert.IsNotNull(indices);
         Assert.HasCount(2046, indices);
         Assert.IsInstanceOfType<ushort[]>(indices);

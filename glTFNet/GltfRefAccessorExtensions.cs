@@ -40,10 +40,10 @@ public static class GltfRefAccessorExtensions
     /// <remarks>
     ///     Only Scalar is fully supported! Vec2, Vec3, Vec4 and Mat4x4 only support float values. Mat2x2 and Mat3x3
     ///     are not supported.<br />
-    ///     You can use <see cref="Read{T}" /> to pass a custom struct with the given length to bypass this limitation.
+    ///     You can use <see cref="ReadAsync{T}" /> to pass a custom struct with the given length to bypass this limitation.
     /// </remarks>
     /// <returns>Returns the data.</returns>
-    public static async Task<Array?> Read(this GltfIndexedRef<Accessor> instance)
+    public static async Task<Array?> ReadAsync(this GltfIndexedRef<Accessor> instance)
     {
         var bufferView = instance.BufferView();
         if (!bufferView.HasValue) return null;
@@ -62,7 +62,7 @@ public static class GltfRefAccessorExtensions
     /// </remarks>
     /// <typeparam name="T">The component type to read.</typeparam>
     /// <returns>Returns the data.</returns>
-    public static async Task<T[]?> Read<T>(this GltfIndexedRef<Accessor> instance) where T : struct
+    public static async Task<T[]?> ReadAsync<T>(this GltfIndexedRef<Accessor> instance) where T : struct
     {
         var bufferView = instance.BufferView();
         if (!bufferView.HasValue) return null;

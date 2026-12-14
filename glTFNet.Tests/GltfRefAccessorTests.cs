@@ -128,11 +128,11 @@ public class GltfRefAccessorTests
     }
 
     [TestMethod]
-    public async Task GltfRef_Accessor_Read()
+    public async Task GltfRef_Accessor_ReadAsync()
     {
         var gltf = Model.MockRef(ResourceResolver);
         var item = gltf.Accessors()[0];
-        var data = await item.Read();
+        var data = await item.ReadAsync();
         Assert.IsNotNull(data);
         Assert.HasCount(1, data);
         Assert.IsInstanceOfType<byte[]>(data);
@@ -141,86 +141,86 @@ public class GltfRefAccessorTests
     }
 
     [TestMethod]
-    public async Task GltfRef_Accessor_Read_Empty()
+    public async Task GltfRef_Accessor_ReadAsync_Empty()
     {
         var gltf = Model.MockRef(ResourceResolver);
         var item = gltf.Accessors()[1];
-        var data = await item.Read();
+        var data = await item.ReadAsync();
         Assert.IsNull(data);
     }
 
     [TestMethod]
-    public async Task GltfRef_Accessor_Read_UnsignedByte()
+    public async Task GltfRef_Accessor_ReadAsync_UnsignedByte()
     {
         var gltf = Model.MockRef(ResourceResolver);
         var item = gltf.Accessors()[2];
-        var data = await item.Read<byte>();
+        var data = await item.ReadAsync<byte>();
         Assert.IsNotNull(data);
         Assert.HasCount(1, data);
         Assert.AreEqual(1, data[0]);
     }
 
     [TestMethod]
-    public async Task GltfRef_Accessor_Read_Byte()
+    public async Task GltfRef_Accessor_ReadAsync_Byte()
     {
         var gltf = Model.MockRef(ResourceResolver);
         var item = gltf.Accessors()[3];
-        var data = await item.Read<sbyte>();
+        var data = await item.ReadAsync<sbyte>();
         Assert.IsNotNull(data);
         Assert.HasCount(1, data);
         Assert.AreEqual(1, data[0]);
     }
 
     [TestMethod]
-    public async Task GltfRef_Accessor_Read_UnsingedShort()
+    public async Task GltfRef_Accessor_ReadAsync_UnsingedShort()
     {
         var gltf = Model.MockRef(ResourceResolver);
         var item = gltf.Accessors()[4];
-        var data = await item.Read<ushort>();
+        var data = await item.ReadAsync<ushort>();
         Assert.IsNotNull(data);
         Assert.HasCount(1, data);
         Assert.AreEqual(1, data[0]);
     }
 
     [TestMethod]
-    public async Task GltfRef_Accessor_Read_Short()
+    public async Task GltfRef_Accessor_ReadAsync_Short()
     {
         var gltf = Model.MockRef(ResourceResolver);
         var item = gltf.Accessors()[5];
-        var data = await item.Read<short>();
+        var data = await item.ReadAsync<short>();
         Assert.IsNotNull(data);
         Assert.HasCount(1, data);
         Assert.AreEqual(1, data[0]);
     }
 
     [TestMethod]
-    public async Task GltfRef_Accessor_Read_UnsingedInt()
+    public async Task GltfRef_Accessor_ReadAsync_UnsingedInt()
     {
         var gltf = Model.MockRef(ResourceResolver);
         var item = gltf.Accessors()[6];
-        var data = await item.Read<uint>();
+        var data = await item.ReadAsync<uint>();
         Assert.IsNotNull(data);
         Assert.HasCount(1, data);
         Assert.AreEqual(1, (int)data[0]);
     }
 
     [TestMethod]
-    public async Task GltfRef_Accessor_Read_Float()
+    public async Task GltfRef_Accessor_ReadAsync_Float()
     {
         var gltf = Model.MockRef(ResourceResolver);
         var item = gltf.Accessors()[7];
-        var data = await item.Read<float>();
+        var data = await item.ReadAsync<float>();
         Assert.IsNotNull(data);
         Assert.HasCount(1, data);
         Assert.AreEqual(1f, data[0]);
     }
 
     [TestMethod]
-    public async Task GltfRef_Accessor_Read_Type_Empty()
+    public async Task GltfRef_Accessor_ReadAsync_Type_Empty()
     {
         var gltf = Model.MockRef(ResourceResolver);
         var item = gltf.Accessors()[1];
-        var data = await item.Read<byte>();
+        var data = await item.ReadAsync<byte>();
         Assert.IsNull(data);
     }
 }
