@@ -31,7 +31,7 @@ public class GltfRefExtensionsTests
         var material = new GltfRef<Material>(context, data);
 
         Assert.IsTrue(
-            material.TryGetExtension<Material, MaterialKHRMaterialsIor>("KHR_materials_ior", out var extension));
+            material.Extensions().TryGetValue<MaterialKHRMaterialsIor>("KHR_materials_ior", out var extension));
         Assert.IsNotNull(extension);
         Assert.AreEqual(1.5f, extension.Ior);
     }
@@ -46,7 +46,7 @@ public class GltfRefExtensionsTests
         var material = new GltfRef<Material>(context, data);
 
         Assert.IsFalse(
-            material.TryGetExtension<Material, MaterialKHRMaterialsIor>("KHR_materials_ior_empty", out var extension));
+            material.Extensions().TryGetValue<MaterialKHRMaterialsIor>("KHR_materials_ior_empty", out var extension));
         Assert.IsNull(extension);
     }
 
@@ -60,7 +60,7 @@ public class GltfRefExtensionsTests
         var material = new GltfRef<Material>(context, data);
 
         Assert.IsFalse(
-            material.TryGetExtension<Material, MaterialKHRMaterialsIor>("KHR_materials_ior_null", out var extension));
+            material.Extensions().TryGetValue<MaterialKHRMaterialsIor>("KHR_materials_ior_null", out var extension));
         Assert.IsNull(extension);
     }
 
@@ -73,10 +73,10 @@ public class GltfRefExtensionsTests
         var data = JsonSerializer.Deserialize(Json, GltfSerializerContext.Default.Material)!;
         var material = new GltfRef<Material>(context, data);
 
-        material.SetExtension("KHR_materials_ior", new MaterialKHRMaterialsIor { Ior = 1.5f });
+        material.Extensions().Set("KHR_materials_ior", new MaterialKHRMaterialsIor { Ior = 1.5f });
 
         Assert.IsTrue(
-            material.TryGetExtension<Material, MaterialKHRMaterialsIor>("KHR_materials_ior", out var extension));
+            material.Extensions().TryGetValue<MaterialKHRMaterialsIor>("KHR_materials_ior", out var extension));
         Assert.IsNotNull(extension);
         Assert.AreEqual(1.5f, extension.Ior);
     }
@@ -90,10 +90,10 @@ public class GltfRefExtensionsTests
         var data = JsonSerializer.Deserialize(Json, GltfSerializerContext.Default.Material)!;
         var material = new GltfRef<Material>(context, data);
 
-        material.SetExtension("KHR_materials_ior", (MaterialKHRMaterialsIor?)null);
+        material.Extensions().Set<MaterialKHRMaterialsIor>("KHR_materials_ior", null);
 
         Assert.IsFalse(
-            material.TryGetExtension<Material, MaterialKHRMaterialsIor>("KHR_materials_ior", out var extension));
+            material.Extensions().TryGetValue<MaterialKHRMaterialsIor>("KHR_materials_ior", out var extension));
         Assert.IsNull(extension);
     }
 
@@ -106,7 +106,7 @@ public class GltfRefExtensionsTests
         var material = new GltfRef<Material>(context, data);
 
         Assert.IsFalse(
-            material.TryGetExtension<Material, MaterialKHRMaterialsIor>("KHR_materials_ior", out var extension));
+            material.Extensions().TryGetValue<MaterialKHRMaterialsIor>("KHR_materials_ior", out var extension));
         Assert.IsNull(extension);
     }
 }

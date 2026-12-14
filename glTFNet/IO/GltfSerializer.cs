@@ -38,7 +38,7 @@ public class GltfSerializer : IGltfSerializerContext
     ///     Adds a new serializer context for extension serialization.
     /// </summary>
     /// <remarks>
-    ///     This is necessary when using external extensions via <see cref="GltfRefExtensions.TryGetExtension" />.
+    ///     This is necessary when using external extensions via <see cref="GltfExtensionRef.TryGetValue" />.
     /// </remarks>
     /// <param name="serializerContext">The serializer context to regierst.</param>
     public void AddSerializerContext(JsonSerializerContext serializerContext)

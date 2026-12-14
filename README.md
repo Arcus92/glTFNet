@@ -70,7 +70,7 @@ Extension data cam be read with `TryGetExtension`:
 var material = gltf.Materials()[0];
 
 // Accessing the extension data
-if (material.TryGetExtension("KHR_materials_ior", out MaterialKHRMaterialsIor extension))
+if (material.Extensions().TryGetValue("KHR_materials_ior", out MaterialKHRMaterialsIor extension))
 {
     var ior = extension.Ior;
     
